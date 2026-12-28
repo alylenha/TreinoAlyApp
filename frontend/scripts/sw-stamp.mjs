@@ -12,10 +12,14 @@ const PACK = /[\\/]src[\\/](?:locales|instr|exercise-names)[\\/]/
 // opened one with a network showed no steps at all offline. exercise-desc/ is not a PACK and
 // stays in the list, English descriptions included.
 const KEEP = /[\\/]src[\\/]instr[\\/]en\.js$/
+// The personal build (src/lib/personal.ts) speaks one language, so its packs are part of the
+// shell. pt-BR's packs import pt's: without both, the app came up in English offline.
+const KEEP_PT_BR = /[\\/]src[\\/](?:locales|instr|exercise-names)[\\/]pt(?:-BR)?\.js$/
 
 /** The built files the worker fetches at install besides what index.html names: every chunk and
  *  stylesheet but the packs, as './assets/…' the way index.html writes them. */
-export function lazyAssets(bundle) {
+export function lazyAssets(bundle, { personal = process.env.VITE_PERSONAL === '1' } = {}) {
+  const kept = id => KEEP.test(id) || (personal && KEEP_PT_BR.test(id))
   const out = []
   for (const [file, item] of Object.entries(bundle)) {
     if (!/\.(?:js|css)$/.test(file)) continue
@@ -23,7 +27,7 @@ export function lazyAssets(bundle) {
     // since Vite does not emit a file for it.
     if (item.type === 'chunk' && typeof item.code === 'string' && !item.code.trim()) continue
     const ids = item.type === 'chunk' ? (item.moduleIds?.length ? item.moduleIds : Object.keys(item.modules || {})) : []
-    if (ids.length && ids.every(id => PACK.test(id) && !KEEP.test(id))) continue
+    if (ids.length && ids.every(id => PACK.test(id) && !kept(id))) continue
     out.push('./' + file)
   }
   return out.sort()

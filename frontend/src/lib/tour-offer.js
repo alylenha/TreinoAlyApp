@@ -10,6 +10,7 @@
 import { useEffect, useRef } from 'react'
 import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
+import { PERSONAL } from './personal.ts'
 import { tourState, openTour, readTour, shouldOffer, resumeAt } from './tour.js'
 
 /** After the first screen settles: the wait for someone who touches nothing. */
@@ -27,6 +28,8 @@ export function offerDue(st = useStore.getState()) {
   const rec = readTour()
   const at = resumeAt(rec)
   if (at) return { kind: 'resume', at }
+  // The personal build comes with its modules chosen (lib/personal.ts); the question would undo them.
+  if (PERSONAL) return null
   const synced = !st.user || (st.sync?.status === 'ok' && st.sync.lastSynced > 0)
   return shouldOffer(rec, st.S, { synced }) ? { kind: 'offer' } : null
 }

@@ -95,6 +95,22 @@ const flavor = {
   }
 }
 
+// The personal build (src/lib/personal.ts) installs under a name of its own, so it is never taken
+// for the original app.
+const personalName = {
+  name: 'treino-name',
+  transformIndexHtml(html) {
+    if (process.env.VITE_PERSONAL !== '1') return
+    return html.replace(/(<meta name="apple-mobile-web-app-title" content=")[^"]*/, '$1Treino').replace(/<title>[^<]*/, '<title>Treino')
+  },
+  closeBundle() {
+    const file = join(outDir, 'manifest.json')
+    if (process.env.VITE_PERSONAL !== '1' || !existsSync(file)) return
+    const m = JSON.parse(readFileSync(file, 'utf8'))
+    writeFileSync(file, JSON.stringify({ ...m, name: 'Treino', short_name: 'Treino', description: 'Meu treino: musculação, pilates e natação', lang: 'pt-BR' }, null, 2))
+  }
+}
+
 // The version people are asked for in #install-help and on every bug report. Read from
 // package.json so it cannot drift from the release it was built in, and inlined at build
 // time so no runtime fetch is involved.
@@ -111,7 +127,7 @@ export default defineConfig({
   // __SEASON_CLOCK__: the seasonal QA date hook (src/lib/season-clock.js), only in a build made
   // with VITE_SEASON_CLOCK=1 for screenshots. false everywhere else, so the hook is compiled out.
   define: { __APP_VERSION__: JSON.stringify(appVersion), __SEASON_CLOCK__: JSON.stringify(process.env.VITE_SEASON_CLOCK === '1') },
-  plugins: [react(), umami, flavor, swStamp, catalogueMedia],
+  plugins: [react(), umami, flavor, personalName, swStamp, catalogueMedia],
   base: './',
   server: {
     // The Coach's core (payload, validator, prompts, HTTP adapters) lives in ../api/coach/core
