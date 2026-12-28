@@ -8,7 +8,8 @@ import { streakInfo } from '../lib/streak.ts'
 import { StreakFlame, StreakMeta, StreakParty } from '../components/Streak.jsx'
 import { StreakRuleWelcome } from '../components/StreakRule.jsx'
 import BackupReminder from '../components/BackupReminder.jsx'
-import { PERSONAL } from '../lib/personal.ts'
+import { OWNER, PERSONAL, greeting } from '../lib/personal.ts'
+import WeekDial from '../components/WeekDial.jsx'
 import { fmtNum, fmtDate, todayISO, isoOf, weekStartOf, weekDayOffset, DAYS, DAYN } from '../lib/format.ts'
 import { t, tn, dateLocale } from '../lib/i18n.js'
 import { bwSheet, goalSheet, dayOverrideSheet, calendarSheet, starterPlanSheet, bwDeltaColor, weighInsSheet, workoutDetailSheet } from '../sheets.jsx'
@@ -99,7 +100,7 @@ export default function Home() {
     // A day off with a note (#261) reads as excused, not as a plan that went by.
     // Activities (blue) and recovery sessions (teal) match the month calendar (sheets.jsx).
     const dot = done ? ' done' : dayNoteOf(S, iso) ? ' noted' : actDays.has(iso) ? ' sport' : recDays.has(iso) ? ' recov' : ovr && eff ? ' ovr' : eff ? ' plan' : ''
-    strip.push(<div key={i} className={'wday' + (iso === todayISO() ? ' today' : '')} {...tappable(() => dayOverrideSheet(iso))}>
+    strip.push(<div key={i} className={'wday' + (iso === todayISO() ? ' today' : '') + (done ? ' is-done' : '')} {...tappable(() => dayOverrideSheet(iso))}>
       <div className="lbl">{t(DAYS[d.getDay()])}</div><div className="num">{d.getDate()}</div><div className={'dot' + dot} /></div>)
   }
   const wkEnd = new Date(wkStart); wkEnd.setDate(wkStart.getDate() + 6)
@@ -163,12 +164,12 @@ export default function Home() {
   return <div className="narrow">
     <div className="hdr">
       <SeasonDeco spot="header-bats" />
-      <div><h1>{user ? t('Hi {0}', user.name) : PERSONAL ? 'Treino' : 'openGym'}</h1><div className="sub">{today.toLocaleDateString(dateLocale(), { weekday: 'long', day: 'numeric', month: 'long' })}</div></div>
+      <div><h1>{user ? t('Hi {0}', user.name) : PERSONAL ? <>{greeting()}, <b>{OWNER}</b></> : 'openGym'}</h1><div className="sub">{today.toLocaleDateString(dateLocale(), { weekday: 'long', day: 'numeric', month: 'long' })}</div></div>
       <button className="iconbtn" data-tour="settings-gear" onClick={() => nav('/settings')} aria-label={trouble ? t('Settings') + ', ' + t('Connection problem') : t('Settings')}><Icon name="gear" />{trouble && <span className="tab-dot" aria-hidden="true" />}</button>
     </div>
     <TrainerNotice />
 
-    <div className="card">
+    <div className={'card' + (PERSONAL ? ' ps-home' : '')}>
       {/* A running programme (lib/programmes.js) wrote this week's plan: where it stands, one tap from its screen. */}
       {progChip && <button type="button" className="chip ichip prog-chip" onClick={() => nav('/plan/programmes')}><Icon name="calendar" /><span>{progChip}</span></button>}
       {/* A coach week runs by order, not by weekday, so its progress row stands in for the
@@ -180,7 +181,7 @@ export default function Home() {
       </div>) : <>
         <div className="row between" style={{ marginBottom: 8 }}>
           <button className="iconbtn" style={{ width: 30, height: 30, fontSize: 'var(--fs-subhead)' }} onClick={() => setWeekOffset(w => w - 1)} aria-label={t('Previous week')}><Icon name="chevronLeft" /></button>
-          <div className="small muted" style={{ fontWeight: 500 }}>{wkLabel}</div>
+          {PERSONAL && weekOffset === 0 ? <div className="ps-h">Minha <b>semana</b></div> : <div className="small muted" style={{ fontWeight: 500 }}>{wkLabel}</div>}
           <button className="iconbtn" style={{ width: 30, height: 30, fontSize: 'var(--fs-subhead)' }} onClick={() => setWeekOffset(w => w + 1)} aria-label={t('Next week')}><Icon name="chevronRight" /></button>
         </div>
         <div className="week">{strip}</div>
@@ -189,6 +190,7 @@ export default function Home() {
       {left && <div className={'small dim wkleft' + (left.left > 0 ? '' : ' done')}>
         {left.left > 0 ? tn('{0} of {1} left this week', '{0} of {1} left this week', left.left, left.of) : t('All done this week. Nice.')}
       </div>}
+      {PERSONAL && <WeekDial done={doneThisWeek} planned={plannedPerWeek} streak={streak.current} />}
       {/* Once today's session is logged the row stops asking for it. The week strip already
           knew (its dot goes 'done'); this row did not, so a finished day kept showing the
           routine name behind a green Start tag and read as still outstanding (issue #4).
@@ -196,7 +198,7 @@ export default function Home() {
           row opens that workout, with Start another session there for a second one. */}
       {splitDay ? apartSessions.map((x, i) => {
         const name = deriveSessionName(x.routines.map(r => r.name))
-        return <div key={x.ids.join('+')} className="today-row today-split" data-tour={i ? undefined : 'today'} {...tappable(() => startOrPreview(x.ids))}>
+        return <div key={x.ids.join('+')} className={'today-row today-split' + (x.done ? '' : ' is-go')} data-tour={i ? undefined : 'today'} {...tappable(() => startOrPreview(x.ids))}>
           <div className="row" style={{ gap: 9, minWidth: 0 }}>
             <span className="lrow-i" style={{ background: x.done ? 'var(--surface-3)' : 'var(--acc)' }}>
               <Icon name={x.done ? 'checkCircle' : glyphOf(x.routines[0].emoji)} style={x.done ? { color: 'var(--green)' } : undefined} />
@@ -218,7 +220,7 @@ export default function Home() {
             </div>
           </div>
           <span className="tag today-done-tag">{t('Done')}</span>
-        </div>) : <div className="today-row" data-tour="today" {...tappable(onToday)}>
+        </div>) : <div className={'today-row' + (S.active || (routine && !doneToday) ? ' is-go' : '')} data-tour="today" {...tappable(onToday)}>
         <div className="row" style={{ gap: 9, minWidth: 0 }}>
           <span className="lrow-i" style={{ background: S.active ? 'var(--orange)' : doneToday ? 'var(--surface-3)' : routine ? 'var(--acc)' : 'var(--surface-3)',
             // the rest day's moon on the grey square: white on #e3e3e8 vanished in the light theme

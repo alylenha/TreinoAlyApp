@@ -1,3 +1,4 @@
+import { PERSONAL, PERSONAL_BG } from './lib/personal.ts'
 import { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { DEMO } from './lib/demo.js'
 import { useDailyWebdav } from './lib/use-daily-webdav.js'
@@ -9,7 +10,7 @@ import { useUI } from './store/useUI.js'
 import { bindUI } from './components/ui.jsx'
 import { setWeightDecimals, isoOf } from './lib/format.ts'
 import { withWatchForm } from './lib/daily-form.js'
-import { accentValue, applyAccent } from './lib/accent.js'
+import { cleanHex, accentValue, applyAccent } from './lib/accent.js'
 import { seasonAccent } from './lib/seasonal.js'
 import { setLang, useLang, baseLang, t } from './lib/i18n.js'
 import { effectiveLang } from './lib/default-lang.js'
@@ -140,8 +141,10 @@ function applyPrefs(theme, accent) {
   const de = document.documentElement
   de.dataset.theme = resolveTheme(theme)
   applyAccent(de, accent, de.dataset.theme)
+  // Num bloco inteiro a cor escolhida aparece como é: o --acc do tema claro vem escurecido para texto.
+  if (PERSONAL) de.style.setProperty('--hot', cleanHex(accent) || 'var(--acc)')
   const meta = document.querySelector('meta[name="theme-color"]')
-  if (meta) meta.content = de.dataset.theme === 'light' ? '#f2f2f7' : '#000000'
+  if (meta) meta.content = PERSONAL ? PERSONAL_BG[de.dataset.theme] : de.dataset.theme === 'light' ? '#f2f2f7' : '#000000'
   if (MOBILE) { setSystemBarsLight(de.dataset.theme === 'light'); setSystemAccent(accent) }
 }
 

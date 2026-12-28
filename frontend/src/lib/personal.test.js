@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { BACKUP_EVERY_DAYS, PERSONAL, PERSONAL_OFF, askPersistentStorage, backupDone, backupDue, handOver, personalDefaults, routineName, snoozeBackup } from './personal.ts'
+import { BACKUP_EVERY_DAYS, PERSONAL, PERSONAL_OFF, askPersistentStorage, backupDone, backupDue, greeting, handOver, personalDefaults, routineName, snoozeBackup } from './personal.ts'
 import { lazyAssets } from '../../scripts/sw-stamp.mjs'
 import { STARTER_PLANS } from '../../../api/coach/core/starter-plans.js'
 import { MODULE_IDS, isOn } from './modules.js'
@@ -63,5 +63,15 @@ describe('lembrete de backup', () => {
     vi.stubGlobal('navigator', { canShare: () => true, share })
     expect(await handOver(new Blob(['{}']), 'b.json')).toBe(false)
     vi.unstubAllGlobals()
+  })
+})
+
+describe('visual', () => {
+  it('nasce claro, com o laranja', () => {
+    const s = personalDefaults({ theme: 'dark', accent: 'brand' })
+    expect([s.theme, s.accent, s.accentCustom]).toEqual(['light', 'custom', '#ff6b00'])
+  })
+  it('cumprimenta pela hora', () => {
+    expect([0, 4, 5, 11, 12, 17, 18, 23].map(greeting)).toEqual(['Boa noite', 'Boa noite', 'Bom dia', 'Bom dia', 'Boa tarde', 'Boa tarde', 'Boa noite', 'Boa noite'])
   })
 })

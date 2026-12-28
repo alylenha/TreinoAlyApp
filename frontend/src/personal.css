@@ -1,0 +1,116 @@
+/* Visual da versão pessoal: off-white, blocos pretos, um laranja, cantos grandes e pílulas.
+   Tudo sob [data-personal], que só o build pessoal põe no <html> (vite.config.js): no build
+   comum este arquivo não muda nada. Vem depois de index.css e só redefine tokens e formas. */
+
+:root[data-personal]{
+  --r-sm:12px; --r:16px; --r-lg:20px; --r-xl:32px; --r-card:26px;
+  --fs-large:2.5rem; --ls-large:-.045em;
+  /* o bloco de destaque: preto no tema claro, um degrau acima do fundo no escuro */
+  --ink:#0d0d0d; --on-ink:#ffffff; --on-ink-2:rgba(255,255,255,.66); --tick-off:rgba(255,255,255,.2);
+}
+:root[data-personal]:not([data-theme="light"]){
+  --bg:#0b0b0b; --bg-el:#141413; --surface:#191918; --surface-2:#262624; --surface-3:#343431; --surface-raised:#262624;
+  --ink:#1f1f1d;
+}
+:root[data-personal][data-theme="light"]{
+  --bg:#f6f5f1; --bg-el:#fbfaf7; --surface:#ffffff; --surface-2:#efede7; --surface-3:#e3e0d8;
+  --label:#0d0d0d; --label-2:#5f5d57; --sep:rgba(13,13,13,.14); --sep-op:rgba(13,13,13,.1);
+}
+
+/* título */
+:root[data-personal] .hdr{align-items:flex-start;margin:10px 0 20px}
+:root[data-personal] .hdr.whdr-bar,:root[data-personal] .hdr.lib-hdr{align-items:center}
+:root[data-personal] .hdr h1{font-weight:500}
+:root[data-personal] .hdr h1 b{font-weight:700}
+:root[data-personal] .iconbtn{width:42px;height:42px}
+
+/* botões: pretos no claro; no escuro, laranja */
+:root[data-personal] :is(.btn,.btn.sm,.btn.xs){border-radius:99px}
+:root[data-personal][data-theme="light"] .btn.primary{background:var(--ink);color:var(--on-ink)}
+:root[data-personal][data-theme="light"] .btn.primary:active{background:#333}
+:root[data-personal] .chip{border-radius:99px}
+:root[data-personal][data-theme="light"] .chip.on{background:var(--ink);color:var(--on-ink)}
+:root[data-personal][data-theme="light"] .chip.on .dim{color:var(--on-ink-2)}
+:root[data-personal] :is(.seg,.seg-sel,.seg button,.seg.seg-scroll>button){border-radius:99px}
+:root[data-personal] .stp{border-radius:16px}
+:root[data-personal] .tag{border-radius:99px;padding:4px 10px}
+:root[data-personal] .card{padding:18px}
+:root[data-personal] .card .big{font-size:2.5rem;font-weight:400;letter-spacing:-.05em}
+:root[data-personal] .lrow-i{border-radius:10px}
+
+/* a semana em cápsulas, direto sobre o fundo */
+:root[data-personal] .ps-home{background:none;padding:0;border-radius:0}
+.ps-h{font-size:var(--fs-title2);letter-spacing:-.03em;font-weight:400}
+.ps-h b{font-weight:700}
+:root[data-personal] .ps-home .week{gap:6px}
+:root[data-personal] .ps-home .wday{
+  display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 0 10px;
+  border-radius:99px;box-shadow:inset 0 0 0 1.5px var(--surface-3);
+}
+:root[data-personal] .ps-home .wday .dot{
+  order:-1;width:calc(100% - 10px);max-width:36px;height:auto;aspect-ratio:1;margin:0 auto 5px;
+  display:grid;place-items:center;background:none;
+}
+/* o miolo da cápsula: ponto = planejado, círculo cheio com certo = feito */
+:root[data-personal] .ps-home .wday .dot::after{content:'';width:6px;height:6px;border-radius:50%;background:transparent}
+:root[data-personal] .ps-home .wday .dot.plan::after{background:currentColor}
+:root[data-personal] .ps-home .wday .dot.ovr::after{background:var(--orange)}
+:root[data-personal] .ps-home .wday .dot.noted::after{background:var(--indigo)}
+:root[data-personal] .ps-home .wday .dot.sport::after{background:var(--blue)}
+:root[data-personal] .ps-home .wday .dot.recov::after{background:var(--teal)}
+:root[data-personal] .ps-home .wday .dot.done{background:#fff}
+:root[data-personal] .ps-home .wday .dot.done::after{
+  width:12px;height:6px;border-radius:0;background:none;
+  border:solid #0d0d0d;border-width:0 0 2.2px 2.2px;transform:translateY(-1.5px) rotate(-45deg);
+}
+:root[data-personal] .ps-home .wday .num{
+  width:auto;height:auto;margin:0;background:none;color:inherit;font-weight:600;line-height:1.2;
+}
+:root[data-personal] .ps-home .wday .lbl{color:inherit;opacity:.78}
+:root[data-personal] .ps-home .wday.is-done{background:var(--hot);color:var(--on-acc);box-shadow:none}
+:root[data-personal] .ps-home .wday.is-done .lbl{opacity:1}
+:root[data-personal] .ps-home .wday.today{background:var(--ink);color:var(--on-ink);box-shadow:none}
+:root[data-personal]:not([data-theme="light"]) .ps-home .wday.today{background:#fff;color:#0d0d0d}
+:root[data-personal]:not([data-theme="light"]) .ps-home .wday.today .dot.done{background:var(--acc)}
+
+/* o mostrador da semana */
+.ps-dial{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:14px;padding:20px;
+  border-radius:var(--r-card);background:var(--ink);color:var(--on-ink);
+}
+.ps-dial-t{min-width:0;display:flex;flex-direction:column;gap:14px}
+.ps-dial-n{font-size:1.75rem;font-weight:600;letter-spacing:-.04em;line-height:1.05}
+.ps-dial-n.hot{color:var(--hot)}
+.ps-dial-l{font-size:var(--fs-footnote);color:var(--on-ink-2);margin-top:2px}
+.ps-dial svg{flex:none;width:min(148px,42vw);height:auto}
+.ps-dial line{stroke:var(--tick-off);stroke-width:2;stroke-linecap:round}
+.ps-dial line.on{stroke:var(--hot)}
+.ps-dial text{fill:var(--on-ink);font-size:33px;font-weight:300;letter-spacing:-.05em;text-anchor:middle}
+
+/* o treino de hoje: o único bloco laranja da tela */
+:root[data-personal] .ps-home .today-row{border-radius:var(--r-card);padding:18px;margin-top:10px;min-height:84px}
+:root[data-personal] .ps-home .today-row .ttl{font-size:var(--fs-title3);font-weight:600;letter-spacing:-.03em}
+:root[data-personal] .ps-home .today-row.is-go{background:var(--hot);color:var(--on-acc)}
+:root[data-personal] .ps-home .today-row.is-go:active{background:var(--acc-2)}
+:root[data-personal] .ps-home .today-row.is-go :is(.lbl2,.ss){color:inherit}
+:root[data-personal] .ps-home .today-row.is-go :is(.lrow-i,.bm-mini-wrap){display:none}
+:root[data-personal] .ps-home .today-row.is-go .tag{
+  background:#0d0d0d!important;color:#fff!important;padding:12px 18px;font-size:var(--fs-subhead);font-weight:600;
+}
+:root[data-personal] .ps-home .today-row:not(.is-go){background:var(--surface)}
+:root[data-personal] .ps-home .wkleft{display:none}   /* o mostrador já diz */
+
+/* barra inferior flutuante */
+@media (max-width:899px){
+  :root[data-personal] #tabbar{
+    inset-inline:12px;bottom:max(10px,calc(var(--sab) - 12px));max-width:536px;margin:0 auto;
+    align-items:center;padding:7px 8px;border:0;border-radius:99px;
+    box-shadow:0 0 0 1px var(--sep-op),0 12px 32px -10px rgba(0,0,0,.28);
+  }
+  :root[data-personal] #tabbar button.start{margin-top:0;padding-top:0}
+  :root[data-personal] #tabbar button.start>span:not(.cir):not(.tab-time){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+:root[data-personal][data-theme="light"] #tabbar{background:rgba(255,255,255,.95)}
+:root[data-personal][data-theme="light"] #tabbar button.start:not(.rec) .cir{background:var(--ink);color:var(--on-ink);box-shadow:none}
+:root[data-personal] #tabbar button.start .cir{box-shadow:none}
+@media (prefers-reduced-transparency:reduce){:root[data-personal][data-theme="light"] #tabbar{background:#fff}}

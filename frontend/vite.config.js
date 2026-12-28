@@ -101,7 +101,7 @@ const personalName = {
   name: 'treino-name',
   transformIndexHtml(html) {
     if (process.env.VITE_PERSONAL !== '1') return
-    return html.replace(/(<meta name="apple-mobile-web-app-title" content=")[^"]*/, '$1Treino').replace(/<title>[^<]*/, '<title>Treino')
+    return html.replace(/<html\b/, '<html data-personal').replace(/(<meta name="apple-mobile-web-app-title" content=")[^"]*/, '$1Treino').replace(/<title>[^<]*/, '<title>Treino')
   },
   closeBundle() {
     const file = join(outDir, 'manifest.json')

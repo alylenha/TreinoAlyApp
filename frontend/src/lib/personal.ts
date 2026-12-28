@@ -21,7 +21,20 @@ export function personalDefaults<T extends State>(s: T): T {
     modules: Object.fromEntries(PERSONAL_OFF.map(id => [id, false])),
     // "Só neste navegador" é o normal aqui, não um aviso para repetir em toda tela.
     connLocal: false,
+    // O visual de personal.css: claro, com um laranja só.
+    theme: 'light',
+    accent: 'custom',
+    accentCustom: '#ff6b00',
   })
+}
+
+/** Cor da barra do sistema: o --bg de personal.css em cada tema. */
+export const PERSONAL_BG: Record<string, string> = { light: '#f6f5f1', dark: '#0b0b0b' }
+
+/** Como o app chama o dono. */
+export const OWNER = 'Aly'
+export function greeting(hour = new Date().getHours()): string {
+  return hour >= 5 && hour < 12 ? 'Bom dia' : hour >= 12 && hour < 18 ? 'Boa tarde' : 'Boa noite'
 }
 
 const ROUTINE_NAMES: [RegExp, string][] = [
