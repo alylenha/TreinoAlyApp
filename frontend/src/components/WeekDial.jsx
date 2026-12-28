@@ -1,4 +1,4 @@
-import { t, tn } from '../lib/i18n.js'
+import { t } from '../lib/i18n.js'
 
 const TICKS = 48
 
@@ -11,7 +11,7 @@ export default function WeekDial({ done, planned, streak }) {
   return <div className="ps-dial">
     <div className="ps-dial-t">
       <div><div className="ps-dial-n hot">{done} / {planned}</div><div className="ps-dial-l">{t('this week')}</div></div>
-      <div><div className="ps-dial-n">{streak}</div><div className="ps-dial-l">{tn('semana seguida', 'semanas seguidas', streak)}</div></div>
+      <div><div className="ps-dial-n">{streak}</div><div className="ps-dial-l">{streak === 1 ? 'semana seguida' : 'semanas seguidas'}</div></div>
     </div>
     <svg viewBox="0 0 148 148" aria-hidden="true">
       {Array.from({ length: TICKS }, (_, i) => <line key={i} className={i < lit ? 'on' : undefined}
