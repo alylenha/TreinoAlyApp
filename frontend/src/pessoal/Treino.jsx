@@ -13,10 +13,12 @@ import { beep, unlock, vibrate } from '../lib/sound.js'
 import { Thumb } from '../components/Media.jsx'
 import Elapsed from '../components/Elapsed.jsx'
 import Icon from '../components/Icon.jsx'
-import { Button, Check, NumberField } from '../components/ui.jsx'
+import { Button, NumberField } from '../components/ui.jsx'
 import { alternarSerie, historico, mudarSerie, textoDasSeries, textoDoPlano, valorDaSerie } from './dados.ts'
 import { abrir, comoFazer, Linha, nomeEx } from './comum.jsx'
 import { escolherExercicio } from './Escolher.jsx'
+import Mostrador from './Mostrador.jsx'
+import { Tatil } from './tato.jsx'
 
 const store = () => useStore.getState()
 const mudarEx = (idx, fn) => store().update(s => { if (s.active?.entries[idx]) fn(s.active.entries[idx], s) }, true)
@@ -56,24 +58,27 @@ function novaSerie(e) {
   return [lado ? makeSideSet(s) : s]
 }
 
+/* A contagem de uma série por tempo; ao fim ela grava os segundos e marca a série. */
+function cronometrar(idx, i, onMarcar) {
+  const { id, sets } = store().S.active.entries[idx]
+  unlock(store().S.sound)
+  useUI.getState().startWork(sets[i].sec || 30, nomeEx(id), (feito, { abandoned } = {}) => {
+    if (abandoned || store().S.active?.entries[idx]?.id !== id || !store().S.active.entries[idx].sets[i]) return
+    mudarEx(idx, x => { x.sets[i].sec = feito })
+    if (!store().S.active.entries[idx].sets[i].done) onMarcar(i)
+  }, { idx, i, id })
+}
+
 function Serie({ e, i, idx, numero, colunas, onMarcar }) {
   const s = e.sets[i]
   const nome = isWarmupRow(s) ? 'Aquecimento' : `Série ${numero}`
   const ladoTxt = s.side === 'L' ? 'esq.' : s.side === 'R' ? 'dir.' : ''
-  const cronometro = () => {
-    unlock(store().S.sound)
-    useUI.getState().startWork(s.sec || 30, nomeEx(e.id), (feito, { abandoned } = {}) => {
-      if (abandoned || store().S.active?.entries[idx]?.id !== e.id || !store().S.active.entries[idx].sets[i]) return
-      mudarEx(idx, x => { x.sets[i].sec = feito })
-      if (!store().S.active.entries[idx].sets[i].done) onMarcar(i)
-    }, { idx, i, id: e.id })
-  }
   return <div className={'pp-serie' + (s.done ? ' feita' : '')}>
     <span className="pp-num" aria-label={nome + ' ' + ladoTxt}>{isWarmupRow(s) ? 'Aq.' : numero}{ladoTxt && <small>{ladoTxt}</small>}</span>
     {colunas.map(([campo, rotulo, decimal]) => <NumberField key={campo} nullable decimal={decimal} className="input" placeholder="0"
       value={valorDaSerie(s, campo) || null} aria-label={`${rotulo}, ${nome} ${ladoTxt}`.trim()} onChange={v => mudarEx(idx, x => mudarSerie(x, i, campo, v))} />)}
-    {'sec' in s && !s.done && <button className="iconbtn" aria-label={`Cronometrar ${nome} ${ladoTxt}`} onClick={cronometro}><Icon name="play" /></button>}
-    <Check checked={!!s.done} size={34} label={`${nome} ${ladoTxt} feita`} onChange={() => onMarcar(i)} />
+    <Tatil marcado={!!s.done} rotulo={`${nome} ${ladoTxt} feita`} onToque={() => onMarcar(i)}>
+      <span className={'chk' + (s.done ? ' on' : '')} style={{ width: 34, height: 34 }}><Icon name="check" /></span></Tatil>
   </div>
 }
 
@@ -110,14 +115,18 @@ function Aberto({ e, idx, onMarcar }) {
   const reps = isPerSide(cfg) ? 'Por lado' : 'Reps'
   const colunas = modo === 'cardio' ? [['min', 'Minutos', false], ['speed', 'km/h', true]]
     : [...(comCarga ? [['w', S.unit, true]] : []), modo === 'time' ? ['sec', 'Segundos', false] : modo === 'distance' ? ['m', 'Metros', false] : ['r', reps, false]]
-  let n = 0
+  const vez = e.sets.findIndex(x => !x.done)
+  const contam = e.sets.filter(x => !isWarmupRow(x) && x.side !== 'R').length
+  const numeroDe = i => e.sets.slice(0, i + 1).filter(x => !isWarmupRow(x) && x.side !== 'R').length
   return <>
     <button type="button" className="pp-foto" onClick={() => comoFazer(e.id)}><Thumb ex={exOr(e.id)} />
       <span className="small muted">{textoDoPlano({ ...e.target, mode: modo })}{ultima && <><br />Última vez: {textoDasSeries(ultima.sets, S.unit)}</>}<br /><b>Como fazer</b></span></button>
     {e.target?.note && <p className="pp-nota">{e.target.note}</p>}
-    <div className="pp-series" data-tempo={modo === 'time' ? '' : undefined}>
+    {vez >= 0 && <Mostrador e={e} i={vez} idx={idx} numero={numeroDe(vez)} total={contam} colunas={colunas} porLado={isPerSide(cfg)}
+      onMudar={(i, campo, v) => mudarEx(idx, x => mudarSerie(x, i, campo, v))} onMarcar={onMarcar} onCronometrar={i => cronometrar(idx, i, onMarcar)} />}
+    <div className="pp-series">
       <div className="pp-serie cab" aria-hidden="true"><span className="pp-num">Série</span>{colunas.map(c => <span key={c[0]}>{c[1]}</span>)}</div>
-      {e.sets.map((s, i) => { if (!isWarmupRow(s) && s.side !== 'R') n++; return <Serie key={i} e={e} i={i} idx={idx} numero={n} colunas={colunas} onMarcar={onMarcar} /> })}
+      {e.sets.map((s, i) => <Serie key={i} e={e} i={i} idx={idx} numero={numeroDe(i)} colunas={colunas} onMarcar={onMarcar} />)}
     </div>
     <div className="pp-acoes">
       <button onClick={() => mudarEx(idx, x => { x.sets.push(...novaSerie(x)) })}><Icon name="plus" />Série</button>

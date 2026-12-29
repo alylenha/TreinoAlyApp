@@ -44,6 +44,23 @@ export function mudarSerie(entry: Entry, i: number, campo: string, v: number | n
   if (campo === 'w') entry.sets = cascadeWeight(entry.sets, i, v, undefined, 0, { prev })
 }
 
+/* ---------- o cronômetro circular ---------- */
+
+/** Graus de um clique do anel: 24 por volta. */
+export const GRAUS = 15
+/** Quanto o dedo girou entre dois ângulos, pelo caminho mais curto (de 179 para -179 são 2 graus). */
+export const giro = (de: number, para: number) => ((para - de + 540) % 360 + 360) % 360 - 180
+/** Os cliques completos numa soma de graus, para os dois lados. */
+export const dentes = (graus: number) => Math.trunc(graus / GRAUS) || 0
+/** O passo de cada campo; o da carga é o do exercício. */
+export const passoDe = (campo: string, carga: number) => (campo === 'w' ? carga : ({ sec: 5, speed: 0.5, m: 5 } as Record<string, number>)[campo] ?? 1)
+/** O valor depois de `n` passos. Só a carga chega a zero. */
+export function ajustar(v: number | null, n: number, passo: number, campo: string): number {
+  const novo = Math.round(((v || 0) + n * passo) * 100) / 100
+  return Math.max(campo === 'w' ? 0 : Math.min(passo, v || passo), novo)
+}
+export const relogio = (sec: number) => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, '0')}`
+
 const num = (n: number) => String(Math.round(n * 100) / 100).replace('.', ',')
 export const tempo = (sec: number) => (sec >= 60 ? `${Math.floor(sec / 60)}:${String(Math.round(sec % 60)).padStart(2, '0')}` : `${Math.round(sec)} s`)
 

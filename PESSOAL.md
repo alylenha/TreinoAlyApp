@@ -10,6 +10,8 @@ Tudo fica atrás de `VITE_PERSONAL=1`; sem ela o build é o openGym original.
 
 - Três telas: **Hoje** (treino do dia, pilates, natação), **Plano** (semana, fichas, importar ficha) e **Evolução**
   (medidas, mapa dos músculos treinados, histórico). Mais o treino em andamento e os Ajustes (tema e backup).
+- Cronômetro circular no treino (`Mostrador.jsx`): o centro começa e termina a série, o anel gira para mudar peso e
+  repetições. Os toques vibram (`tato.jsx`) e o som vem desligado; volta em Ajustes.
 - Abre direto no app, sem conta e sem servidor. Os dados ficam só no aparelho.
 - Em português, também sem internet. Pede armazenamento persistente e lembra do backup a cada 14 dias.
 - Visual próprio (claro, blocos pretos e um laranja, com tema escuro): `frontend/src/personal.css`.

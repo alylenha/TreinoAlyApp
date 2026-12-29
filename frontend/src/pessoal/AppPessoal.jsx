@@ -88,6 +88,11 @@ function Tela() {
     if (ready && useStore.getState().S.active?.editingWorkoutId) useStore.getState().update(s => { s.active = null })
   }, [ready])
 
+  // O app avisa pelo toque e pela tela: o som vem desligado, uma vez só, e volta em Ajustes.
+  useEffect(() => {
+    if (ready && !useStore.getState().S.semSomDeInicio) useStore.getState().update(s => { s.sound = false; s.semSomDeInicio = true })
+  }, [ready, S.semSomDeInicio])
+
   const contando = useUI(u => !!(u.timer && !u.timer.ready && !u.timer.paused) || !!u.work)
   const parado = useQuiet(S.active, contando)
   useWakeLock(wantsWakeLock(S) && !parado)

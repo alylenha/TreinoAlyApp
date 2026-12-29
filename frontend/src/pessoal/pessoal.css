@@ -49,7 +49,6 @@ p+.list{margin-top:12px}
 .pp-serie{display:flex;align-items:center;gap:10px}
 .pp-serie>.input{flex:1;min-width:0;height:48px;text-align:center;font-size:1.25rem;font-weight:600;padding:0 6px}
 .pp-serie.cab{font-size:var(--fs-caption);color:var(--label-2);padding-inline-end:44px}
-.pp-series[data-tempo] .pp-serie.cab{padding-inline-end:96px}
 .pp-serie.cab>span:not(.pp-num){flex:1;text-align:center}
 .pp-num{flex:none;width:38px;text-align:center;font-weight:600;color:var(--label-2)}
 .pp-serie.cab .pp-num{font-weight:400}
@@ -59,3 +58,41 @@ p+.list{margin-top:12px}
 
 /* descanso: só o tempo, mais 15 segundos e pular */
 :root[data-personal] #timer.rest .acts>:is(.pause,.pause-slot,.adj:first-child){display:none}
+
+/* um botão com o interruptor nativo invisível por cima: é o interruptor que faz o iPhone vibrar */
+.pp-tatil{position:relative;display:inline-grid;flex:none;-webkit-tap-highlight-color:transparent}
+.pp-tatil>input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pp-tatil:active>.pp-tatil-v{transform:scale(.96)}
+.pp-tatil-v{display:grid;transition:transform .12s;pointer-events:none}
+.pp-tatil:has(:focus-visible){outline:2px solid var(--hot);outline-offset:2px}
+
+/* o cronômetro circular */
+.pp-mostrador{margin-top:14px;display:grid;justify-items:center;gap:12px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.pp-anel{position:relative;width:min(264px,100%);aspect-ratio:1;border-radius:50%;background:var(--ink);touch-action:none;cursor:grab}
+.pp-anel svg{display:block;width:100%;height:100%}
+.pp-anel line{stroke:rgba(255,255,255,.2);stroke-width:2.5;stroke-linecap:round}
+.pp-anel line.on{stroke:var(--hot)}
+.pp-anel .trilho{fill:none;stroke:rgba(255,255,255,.09);stroke-width:26}
+.pp-anel .dente{stroke:rgba(255,255,255,.28);stroke-width:2}
+.pp-anel .pega{fill:#fff}
+.pp-anel[data-girando] .pega{fill:var(--hot)}
+.pp-centro{position:absolute;inset:18.5%;border-radius:50%;overflow:hidden;touch-action:manipulation}
+.pp-disco{display:grid;width:100%;height:100%;border-radius:50%}
+.pp-disco .pp-tatil-v{place-content:center;justify-items:center;gap:3px;border-radius:50%;color:#fff;text-align:center}
+.pp-disco b{font-size:2.9rem;font-weight:500;line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.pp-disco small{font-size:var(--fs-footnote);color:rgba(255,255,255,.72);max-width:138px;line-height:1.2}
+.pp-mostrador[data-fase=serie] .pp-disco .pp-tatil-v{background:var(--hot);color:var(--on-acc)}
+.pp-mostrador[data-fase=serie] .pp-disco small{color:inherit}
+.pp-mostrador[data-fase=acabou] .pp-anel{animation:pp-pulso 1s ease-in-out 8}
+@keyframes pp-pulso{50%{box-shadow:0 0 0 10px color-mix(in srgb,var(--hot) 45%,transparent)}}
+@media (prefers-reduced-motion:reduce){.pp-mostrador[data-fase=acabou] .pp-anel{animation:none;box-shadow:0 0 0 6px var(--hot)}}
+.pp-ajuste{display:flex;justify-content:center;gap:8px;width:100%}
+.pp-ajuste .pp-tatil-v{min-height:48px;border-radius:99px;background:var(--surface-2);align-content:center;justify-content:center;grid-auto-flow:column;align-items:baseline;gap:4px;white-space:nowrap}
+.pp-mm .pp-tatil-v{width:48px;font-size:1.5rem;line-height:1}
+.pp-campo{flex:1;max-width:120px;min-width:0}
+.pp-campo b{font-size:1.15rem;font-variant-numeric:tabular-nums}
+.pp-campo.on .pp-tatil-v{box-shadow:inset 0 0 0 2px var(--hot)}
+.pp-extra{display:flex;gap:8px;min-height:44px;align-items:center;font-size:var(--fs-footnote);color:var(--label-2)}
+.pp-extra button{min-height:44px;padding:0 16px;border:0;border-radius:99px;background:var(--surface-2);color:var(--label);font:inherit;font-size:var(--fs-subhead)}
+/* com o mostrador na tela, a barra de baixo repetiria o mesmo tempo */
+body.pp-com-mostrador #timer:is(.rest,.working){display:none}

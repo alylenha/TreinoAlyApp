@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { alternarSerie, gravarMedidas, historico, medidasDoDia, mudarSerie, pontosDe, quadroDeMedidas, textoDaSerie, textoDasSeries, textoDoPlano, valorDaSerie } from './dados.ts'
+import { ajustar, alternarSerie, dentes, giro, passoDe, relogio, gravarMedidas, historico, medidasDoDia, mudarSerie, pontosDe, quadroDeMedidas, textoDaSerie, textoDasSeries, textoDoPlano, valorDaSerie } from './dados.ts'
 import { makeSideSet } from '../lib/workout-model.ts'
 import { withActivity } from '../lib/activities.js'
 import type { Entry, SetRow, State } from '../types/model.ts'
@@ -69,4 +69,22 @@ it('histórico: a natação guarda cada piscina de 25 m, e o mais novo vem prime
   const S = estado({ workouts: [{ id: 'a', d: '2026-12-28', name: 'Pernas', entries: [{ id: '0025', sets: [{ done: true }, { done: false }] }] }] })
   S.activities = withActivity(undefined, 'n', { d: '2026-12-29', sport: 'swim', min: 45, km: 0.775, src: 'manual' }) as State['activities']
   expect(historico(S).map(f => [f.nome, f.detalhe])).toEqual([['Natação', '45 min · 775 m'], ['Pernas', '1 série']])
+})
+
+describe('cronômetro circular', () => {
+  it('gira pelo caminho mais curto, também ao cruzar a meia volta', () => {
+    expect(giro(10, 25)).toBe(15)
+    expect(giro(179, -179)).toBe(2)
+    expect(giro(-179, 179)).toBe(-2)
+  })
+  it('só um clique inteiro muda o valor, para os dois lados', () => {
+    expect([14, 15, 44, -14, -15, -31].map(dentes)).toEqual([0, 1, 2, 0, -1, -2])
+  })
+  it('a carga anda no passo do exercício e para no zero; as repetições param em 1', () => {
+    expect(ajustar(60, 2, passoDe('w', 2.5), 'w')).toBe(65)
+    expect(ajustar(2.5, -3, 2.5, 'w')).toBe(0)
+    expect(ajustar(2, -5, passoDe('r', 2.5), 'r')).toBe(1)
+    expect(ajustar(null, 1, 2.5, 'w')).toBe(2.5)
+  })
+  it('escreve minutos e segundos', () => { expect([0, 9, 75].map(relogio)).toEqual(['0:00', '0:09', '1:15']) })
 })
