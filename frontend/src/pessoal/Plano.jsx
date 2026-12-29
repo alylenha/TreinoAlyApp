@@ -12,6 +12,7 @@ import Icon from '../components/Icon.jsx'
 import { partesDoNome, textoDoPlano } from './dados.ts'
 import { abrir, comoFazer, Linha, nomeEx } from './comum.jsx'
 import Semana, { DIAS, idsDoDia } from './Semana.jsx'
+import Horarios from './Horarios.jsx'
 
 const contar = n => `${n} ${n === 1 ? 'exercício' : 'exercícios'}`
 
@@ -73,6 +74,8 @@ export default function Plano() {
 
     <h2 className="pp-h">Minha semana</h2>
     <Semana ordem={ordem} onEscolher={dia => abrir(close => <Dia dia={dia} close={close} />)} />
+
+    <Horarios ordem={ordem} />
 
     <h2 className="pp-h">Minhas fichas</h2>
     {S.routines.map(r => <CartaoFicha key={r.id} r={r} dias={ordem.filter(d => idsDoDia(S, d).includes(r.id))} onAbrir={() => nav('/plan/r/' + r.id)} />)}

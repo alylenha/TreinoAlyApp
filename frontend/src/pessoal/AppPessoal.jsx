@@ -30,9 +30,12 @@ import Ficha from './Ficha.jsx'
 import Evolucao from './Evolucao.jsx'
 import Treino from './Treino.jsx'
 import Ajustes from './Ajustes.jsx'
+import { receberVolta, terminarVolta } from './google.js'
+import { nomeEx } from './comum.jsx'
 import './pessoal.css'
 
 bindUI(useUI)
+receberVolta()   // antes do HashRouter, que leria a resposta do Google como uma rota
 const LARANJA = '#ff6b00'
 
 function aplicarTema(theme) {
@@ -82,7 +85,7 @@ function Tela() {
   applyProfileSteps(S)
   useEffect(() => { setWeightDecimals(2) }, [])
   useEffect(() => installViewportGuard(), [])
-  useEffect(() => { if (ready) hideBoot() }, [ready])
+  useEffect(() => { if (ready) { hideBoot(); terminarVolta(nomeEx) } }, [ready])
   // A edição de um treino antigo, aberta na versão completa, não tem tela aqui. O treino salvo não muda.
   useEffect(() => {
     if (ready && useStore.getState().S.active?.editingWorkoutId) useStore.getState().update(s => { s.active = null })

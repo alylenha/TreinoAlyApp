@@ -137,3 +137,6 @@ body.pp-com-mostrador #timer:is(.rest,.working){display:none}
 .pp-ficha-ex{padding-bottom:8px}
 .pp-ficha-ex button{min-height:60px;padding:7px 18px}
 .pp-ficha-ex button+button{border-top:1px solid var(--sep-op)}
+
+/* horários da semana */
+.pp-horas .timef{width:100%;min-height:46px;text-align:center}

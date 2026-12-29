@@ -15,6 +15,9 @@ Tudo fica atrás de `VITE_PERSONAL=1`; sem ela o build é o openGym original.
 - Cronômetro circular no treino (`Mostrador.jsx`): o centro começa e termina a série, o anel gira para mudar peso e
   repetições. Os toques vibram (`tato.jsx`) e o som vem desligado; volta em Ajustes.
 - Abre direto no app, sem conta e sem servidor. Os dados ficam só no aparelho.
+- Horários de musculação, pilates e natação em Plano (`Horarios.jsx`), levados para a agenda Google (`google.js`, contas em
+  `agenda.ts`). O app entra direto no Google pelo navegador, sem servidor, e só mexe na agenda "Treinos", que ele cria. O
+  botão aparece quando `CLIENTE`, em `google.js`, tem o ID do cliente OAuth. Uma série que muda termina ontem e outra começa.
 - Em português, também sem internet. Pede armazenamento persistente e lembra do backup a cada 14 dias.
 - As animações dos exercícios passam de uma imagem para a outra aos poucos e com menos tempo paradas. É só a exibição
   (`pessoal/ClipeFluido.jsx`, ritmo em `clipe.ts`): os arquivos de `catalogue/media/` continuam sem alteração.
