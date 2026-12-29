@@ -61,6 +61,7 @@ object PhoneLink {
 
     /** One event for the phone: saved in the outbox, then sent. */
     fun send(ctx: Context, event: Event) {
+        if (Sozinho.ligado) return            // sem celular: o treino inteiro é guardado no fim (Sozinho.guardar)
         val app = ctx.applicationContext
         // Every event says how far this watch's clock is off the phone's when it was made (protocol 2):
         // the phone moves its times onto its own clock. Resends keep it (the times are of that moment).
@@ -71,6 +72,7 @@ object PhoneLink {
 
     /** The phone applied these: out of the outbox. Then whatever is due goes out again. */
     fun acked(ctx: Context, ids: List<String>?) {
+        if (Sozinho.ligado) return
         val app = ctx.applicationContext
         if (!ids.isNullOrEmpty()) edit(app) { o -> OutboxCore.ack(o, ids) to Unit }
         flush(app)
@@ -83,6 +85,7 @@ object PhoneLink {
 
     /** What is due goes out (at launch, on a snapshot); `all`: the phone is back, all not delivered goes. */
     fun flush(ctx: Context, all: Boolean = false) {
+        if (Sozinho.ligado) return
         val app = ctx.applicationContext
         val now = System.currentTimeMillis()
         val (items, box) = synchronized(this) { load(app).let { (if (all) OutboxCore.onReconnect(it, now) else OutboxCore.due(it, now)) to it } }
@@ -109,6 +112,7 @@ object PhoneLink {
 
     /** The snapshot the phone left in the Data Layer, read at launch (it may have come while closed). */
     fun pull(ctx: Context) {
+        if (Sozinho.ligado) return
         val app = ctx.applicationContext
         io.launch {
             try {
@@ -153,6 +157,7 @@ object PhoneLink {
 
     /** Whether the phone is connected right now. */
     fun refreshNear(ctx: Context) {
+        if (Sozinho.ligado) return
         val app = ctx.applicationContext
         io.launch {
             val near = nearForTest ?: try { Reach.phone(Wearable.getNodeClient(app).connectedNodes.await().size) } catch (_: Exception) { false }

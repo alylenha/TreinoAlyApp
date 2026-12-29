@@ -135,6 +135,7 @@ import ch.duartesantos.opengym.wear.ReadySession
 import ch.duartesantos.opengym.wear.Rest
 import ch.duartesantos.opengym.wear.SessionCore
 import ch.duartesantos.opengym.wear.SetNav
+import ch.duartesantos.opengym.wear.Sozinho
 import ch.duartesantos.opengym.wear.SetRef
 import ch.duartesantos.opengym.wear.SyncState
 import ch.duartesantos.opengym.wear.TopLine
@@ -326,12 +327,12 @@ fun StartScreen(s: ch.duartesantos.opengym.wear.SessionState) {
             }
             item { RowButton(r.name, Modifier.fillMaxWidth(), center = false, icon = G.PLAY, tint = Og.Text) { WearStore.start(r) } }
         }
-        item { Quiet(stringResource(R.string.archived_stay_on_phone), 12.sp, lines = 3) }
+        if (!Sozinho.ligado) item { Quiet(stringResource(R.string.archived_stay_on_phone), 12.sp, lines = 3) }
         // A workout finished here with the phone away: its sets are still on their way.
         item { SyncLine(sync, showSynced = false) }
         item { VersionLine() }
     }
-    PhoneArc(near)
+    if (!Sozinho.ligado) PhoneArc(near)
     }
 }
 

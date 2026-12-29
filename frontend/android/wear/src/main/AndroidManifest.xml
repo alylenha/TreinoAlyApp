@@ -31,7 +31,7 @@
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
-        android:label="@string/app_name"
+        android:label="${rotulo}"
         android:supportsRtl="true"
         android:theme="@style/Theme.OpenGymWear">
 
@@ -40,7 +40,7 @@
         <!-- Paired with the phone app, which stays the source of truth: no standalone mode. -->
         <meta-data
             android:name="com.google.android.wearable.standalone"
-            android:value="false" />
+            android:value="${sozinho}" />
 
         <!-- The phone app's notifications stay off this watch: the watch app buzzes the rest's end
              itself, and the phone's rest alarm, bridged, took the whole screen over the open app. -->
@@ -78,6 +78,7 @@
              the path here the deletions never reached this service. -->
         <service
             android:name=".WearListener"
+            android:enabled="${comCelular}"
             android:exported="true">
             <intent-filter>
                 <action android:name="com.google.android.gms.wearable.DATA_CHANGED" />
@@ -100,6 +101,7 @@
         <!-- The Tile: the streak and today's plan, or the set up next while a workout runs. -->
         <service
             android:name=".OpenGymTileService"
+            android:enabled="${comCelular}"
             android:exported="true"
             android:label="@string/app_name"
             android:permission="com.google.android.wearable.permission.BIND_TILE_PROVIDER">
@@ -117,6 +119,7 @@
         <!-- The complication: sets done of the workout as a ring, else the week streak. -->
         <service
             android:name=".ProgressComplicationService"
+            android:enabled="${comCelular}"
             android:exported="true"
             android:icon="@drawable/ic_barbell"
             android:label="@string/app_name"

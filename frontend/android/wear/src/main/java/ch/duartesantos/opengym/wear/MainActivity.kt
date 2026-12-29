@@ -149,7 +149,7 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         if (onPhone) return
         reduceMotion.value = WearStore.reduceMotion(this)
-        if (!demoShown) { PhoneLink.pull(this); WearStore.checkIn(BuildConfig.VERSION_NAME) }
+        if (!demoShown) { Sozinho.preparar(this); PhoneLink.pull(this); WearStore.checkIn(BuildConfig.VERSION_NAME) }
         WorkoutService.sync(this)
     }
 

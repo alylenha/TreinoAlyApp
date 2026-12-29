@@ -404,6 +404,7 @@ fun SyncPill(state: SyncState) {
 /** The same in words: "Waiting to sync 3" (and "Phone out of reach"), or "All synced". The count comes after the words: no plurals needed. */
 @Composable
 fun SyncLine(state: SyncState, showSynced: Boolean = true, heard: Boolean = true, modifier: Modifier = Modifier) {
+    if (ch.duartesantos.opengym.wear.Sozinho.ligado) return   // nada a sincronizar
     if (state.count > 0) {
         Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
             Row(verticalAlignment = Alignment.CenterVertically) {

@@ -27,17 +27,23 @@ def phoneName = (phoneGradle =~ /versionName\s+"([^"]+)"/)[0][1]
 ext.WEAR_VERSION_OFFSET = 10000
 if (phoneCode < 2 * WEAR_VERSION_OFFSET) throw new GradleException("app/build.gradle versionCode must be 20000 or more (the watch is 10000 below it, #1687)")
 
+// O relógio do Aly, sem celular (Sozinho.kt, docs/RELOGIO.md): gradle -PtreinoAly :wear:assembleDebug
+def sozinho = project.hasProperty('treinoAly')
+
 android {
     namespace = "ch.duartesantos.opengym.wear"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "ch.duartesantos.opengym"
+        applicationId sozinho ? "app.vercel.treinoalyapp.relogio" : "ch.duartesantos.opengym"
+        buildConfigField "boolean", "SOZINHO", "$sozinho"
+        manifestPlaceholders = [sozinho: "$sozinho", comCelular: "${!sozinho}", rotulo: sozinho ? "Treino" : "@string/app_name"]
         minSdkVersion rootProject.ext.wearMinSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode phoneCode - WEAR_VERSION_OFFSET
         versionName phoneName
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
+    if (sozinho) sourceSets.main.assets.srcDirs += 'src/treinoaly/assets'
     buildTypes {
         release {
             minifyEnabled false

@@ -1,3 +1,8 @@
+// Só o relógio do Aly (-PtreinoAly): sem o app do celular, que precisa do Capacitor instalado.
+if (startParameter.projectProperties.containsKey('treinoAly')) {
+    include ':wear'
+    return
+}
 include ':app'
 // The Wear OS watch app (wear/, docs/WEAR_OS.md): its own APK/AAB, the phone's applicationId.
 // It talks to the phone through Google Play services, so F-Droid's build deletes the folder

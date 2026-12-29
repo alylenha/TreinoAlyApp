@@ -495,8 +495,10 @@ object WearStore {
             tsec = heldFor ?: d.sec
             if ((e.sets[si].w ?: 0.0) > 0) tw = heldW ?: d.w        // a weighted hold keeps its weight
         } else if (!e.isCardio) { tw = d.w; tr = d.r }
-        val (s1, event0) = SessionCore.tick(s0, ei, si, side, tw, tr, tsec, at.toDouble(), UUID.randomUUID().toString(), hrOf(from))
+        val (ticked, event0) = SessionCore.tick(s0, ei, si, side, tw, tr, tsec, at.toDouble(), UUID.randomUUID().toString(), hrOf(from))
         event0 ?: return
+        // Sem celular, é o relógio que leva a carga nova às séries seguintes.
+        val s1 = if (Sozinho.ligado) SozinhoCore.seguirCarga(s0, ticked, ei, si) else ticked
         val (nextEi, rest) = SessionCore.next(s1, ei, si)
         // The rest this tick starts here, if any: its end goes with the tick (restEnd, 0 for none), so
         // the phone's rest ends when the wrist's does (protocol 2).
@@ -674,6 +676,7 @@ object WearStore {
         val kcal = if (idle) null else _calories.value
         val (s1, event) = SessionCore.finish(before, at.toDouble(), UUID.randomUUID().toString(), idle = idle, left = left, kcal = kcal)
         event?.let { PhoneLink.send(app, it) }
+        Sozinho.guardar(app, w, at.toDouble(), hrOf(0), kcal)
         _summary.value = SessionCore.summary(w, at.toDouble(), hr = hrOf(0), kcal = kcal)
         endAll()
         commit(s1)
@@ -701,7 +704,7 @@ object WearStore {
     }
 
     /** Done on the summary; Start waits a second after it (the thumb is still on the glass). */
-    fun dismissSummary() { _summary.value = null; homeLock.lock(now()) }
+    fun dismissSummary() { _summary.value = null; Sozinho.preparar(app); homeLock.lock(now()) }
 
     /* ---------- the rest ---------- */
 

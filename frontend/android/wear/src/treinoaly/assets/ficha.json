@@ -1,0 +1,1337 @@
+{
+ "restSec": 90,
+ "treinos": [
+  {
+   "routineIds": [
+    "leve"
+   ],
+   "name": "Recuperação",
+   "entries": [
+    {
+     "id": "0828",
+     "name": "Caminhada (Equipamento)",
+     "mode": "cardio",
+     "restSec": null,
+     "last": null,
+     "sets": [
+      {
+       "w": null,
+       "r": null,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      }
+     ],
+     "bodyweight": true,
+     "step": 1.25,
+     "muscles": {
+      "calves": 0.4,
+      "gluteal": 0.4,
+      "quadriceps": 0.4,
+      "hamstring": 0.4
+     }
+    },
+    {
+     "id": "1241",
+     "name": "Bird Dog",
+     "mode": "reps",
+     "restSec": 45,
+     "last": null,
+     "sets": [
+      {
+       "w": 0,
+       "r": 16,
+       "sec": null,
+       "done": false,
+       "warmup": false,
+       "sides": {
+        "L": {
+         "w": 0,
+         "r": 8,
+         "done": false
+        },
+        "R": {
+         "w": 0,
+         "r": 8,
+         "done": false
+        }
+       }
+      },
+      {
+       "w": 0,
+       "r": 16,
+       "sec": null,
+       "done": false,
+       "warmup": false,
+       "sides": {
+        "L": {
+         "w": 0,
+         "r": 8,
+         "done": false
+        },
+        "R": {
+         "w": 0,
+         "r": 8,
+         "done": false
+        }
+       }
+      }
+     ],
+     "bodyweight": true,
+     "perSide": true,
+     "step": 1.25,
+     "muscles": {
+      "lower-back": 1,
+      "gluteal": 0.4,
+      "abs": 0.4,
+      "front-delts": 0.4,
+      "hamstring": 0.4
+     }
+    },
+    {
+     "id": "0463",
+     "name": "Prancha Frontal",
+     "mode": "time",
+     "restSec": 45,
+     "last": null,
+     "sets": [
+      {
+       "w": 0,
+       "r": null,
+       "sec": 30,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": 0,
+       "r": null,
+       "sec": 30,
+       "done": false,
+       "warmup": false
+      }
+     ],
+     "bodyweight": true,
+     "step": 1.25,
+     "muscles": {
+      "abs": 1,
+      "front-delts": 0.4,
+      "gluteal": 0.4
+     }
+    }
+   ],
+   "muscleNames": {
+    "calves": "Panturrilhas",
+    "gluteal": "Glúteos",
+    "quadriceps": "Quadríceps",
+    "hamstring": "Isquiotibiais",
+    "lower-back": "Lombar",
+    "abs": "Abdominais",
+    "front-delts": "Deltoide anterior"
+   },
+   "healthType": "strength_training"
+  },
+  {
+   "routineIds": [
+    "pernas1"
+   ],
+   "name": "Pernas 1: quadríceps",
+   "entries": [
+    {
+     "id": "0043",
+     "name": "Agachamento Completo Com Barra",
+     "mode": "reps",
+     "restSec": 180,
+     "last": null,
+     "sets": [
+      {
+       "w": null,
+       "r": 8,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": null,
+       "r": 8,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": null,
+       "r": 8,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      }
+     ],
+     "step": 1.25,
+     "muscles": {
+      "quadriceps": 1,
+      "gluteal": 1,
+      "adductors": 1,
+      "hamstring": 0.4,
+      "calves": 0.4,
+      "lower-back": 0.4,
+      "abs": 0.4,
+      "obliques": 0.4
+     }
+    },
+    {
+     "id": "0085",
+     "name": "Levantamento Terra Romeno Com Barra",
+     "mode": "reps",
+     "restSec": 150,
+     "last": null,
+     "sets": [
+      {
+       "w": null,
+       "r": 10,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": null,
+       "r": 10,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": null,
+       "r": 10,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      }
+     ],
+     "step": 1.25,
+     "muscles": {
+      "gluteal": 1,
+      "hamstring": 1,
+      "lower-back": 0.4,
+      "quadriceps": 0.4,
+      "adductors": 0.4,
+      "calves": 0.4
+     }
+    },
+    {
+     "id": "0585",
+     "name": "Cadeira Extensora (Máquina)",
+     "mode": "reps",
+     "restSec": 90,
+     "last": null,
+     "sets": [
+      {
+       "w": null,
+       "r": 15,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": null,
+       "r": 15,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": null,
+       "r": 15,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      }
+     ],
+     "step": 1.25,
+     "muscles": {
+      "quadriceps": 1
+     }
+    },
+    {
+     "id": "0599",
+     "name": "Cadeira Flexora (Máquina)",
+     "mode": "reps",
+     "restSec": 90,
+     "last": null,
+     "sets": [
+      {
+       "w": null,
+       "r": 12,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": null,
+       "r": 12,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      }
+     ],
+     "step": 1.25,
+     "muscles": {
+      "hamstring": 1,
+      "calves": 0.4,
+      "adductors": 0.4
+     }
+    },
+    {
+     "id": "0605",
+     "name": "Panturrilha Em Pé Na Máquina",
+     "mode": "reps",
+     "restSec": 60,
+     "last": null,
+     "sets": [
+      {
+       "w": null,
+       "r": 15,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": null,
+       "r": 15,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": null,
+       "r": 15,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      }
+     ],
+     "step": 1.25,
+     "muscles": {
+      "calves": 1
+     }
+    }
+   ],
+   "muscleNames": {
+    "quadriceps": "Quadríceps",
+    "gluteal": "Glúteos",
+    "adductors": "Adutores",
+    "hamstring": "Isquiotibiais",
+    "calves": "Panturrilhas",
+    "lower-back": "Lombar",
+    "abs": "Abdominais",
+    "obliques": "Oblíquos"
+   },
+   "healthType": "strength_training"
+  },
+  {
+   "routineIds": [
+    "empurrar"
+   ],
+   "name": "Empurrar: peito, ombro e tríceps",
+   "entries": [
+    {
+     "id": "0025",
+     "name": "Supino Com Barra",
+     "mode": "reps",
+     "restSec": 180,
+     "last": null,
+     "sets": [
+      {
+       "w": null,
+       "r": 8,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": null,
+       "r": 8,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": null,
+       "r": 8,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      }
+     ],
+     "step": 1.25,
+     "muscles": {
+      "chest": 1,
+      "front-delts": 0.4,
+      "triceps": 0.4
+     }
+    },
+    {
+     "id": "3869",
+     "name": "Crucifixo Sentado No Cabo",
+     "mode": "reps",
+     "restSec": 90,
+     "last": null,
+     "sets": [
+      {
+       "w": null,
+       "r": 12,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": null,
+       "r": 12,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": null,
+       "r": 12,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      }
+     ],
+     "step": 1.25,
+     "muscles": {
+      "chest": 1,
+      "front-delts": 0.4,
+      "biceps": 0.4
+     }
+    },
+    {
+     "id": "0334",
+     "name": "Elevação Lateral Com Halteres",
+     "mode": "reps",
+     "restSec": 75,
+     "last": null,
+     "sets": [
+      {
+       "w": null,
+       "r": 15,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": null,
+       "r": 15,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": null,
+       "r": 15,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      }
+     ],
+     "step": 1.25,
+     "muscles": {
+      "side-delts": 1,
+      "trapezius": 0.4
+     }
+    },
+    {
+     "id": "0194",
+     "name": "Extensão De Tríceps Acima Da Cabeça No Cabo (Com Corda)",
+     "mode": "reps",
+     "restSec": 90,
+     "last": null,
+     "sets": [
+      {
+       "w": null,
+       "r": 12,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": null,
+       "r": 12,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": null,
+       "r": 12,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      }
+     ],
+     "step": 1.25,
+     "muscles": {
+      "triceps": 1,
+      "front-delts": 0.4
+     }
+    }
+   ],
+   "muscleNames": {
+    "chest": "Peito",
+    "front-delts": "Deltoide anterior",
+    "triceps": "Tríceps",
+    "biceps": "Bíceps",
+    "side-delts": "Deltoide lateral",
+    "trapezius": "Trapézio"
+   },
+   "healthType": "strength_training"
+  },
+  {
+   "routineIds": [
+    "core"
+   ],
+   "name": "Core leve",
+   "entries": [
+    {
+     "id": "0276",
+     "name": "Inseto Morto",
+     "mode": "reps",
+     "restSec": 45,
+     "last": null,
+     "sets": [
+      {
+       "w": 0,
+       "r": 20,
+       "sec": null,
+       "done": false,
+       "warmup": false,
+       "sides": {
+        "L": {
+         "w": 0,
+         "r": 10,
+         "done": false
+        },
+        "R": {
+         "w": 0,
+         "r": 10,
+         "done": false
+        }
+       }
+      },
+      {
+       "w": 0,
+       "r": 20,
+       "sec": null,
+       "done": false,
+       "warmup": false,
+       "sides": {
+        "L": {
+         "w": 0,
+         "r": 10,
+         "done": false
+        },
+        "R": {
+         "w": 0,
+         "r": 10,
+         "done": false
+        }
+       }
+      }
+     ],
+     "bodyweight": true,
+     "perSide": true,
+     "step": 1.25,
+     "muscles": {
+      "abs": 1,
+      "hip-flexors": 0.4,
+      "lower-back": 0.4
+     }
+    },
+    {
+     "id": "1202",
+     "name": "Pallof Press Horizontal No Cabo",
+     "mode": "reps",
+     "restSec": 45,
+     "last": null,
+     "sets": [
+      {
+       "w": 0,
+       "r": 24,
+       "sec": null,
+       "done": false,
+       "warmup": false,
+       "sides": {
+        "L": {
+         "w": 0,
+         "r": 12,
+         "done": false
+        },
+        "R": {
+         "w": 0,
+         "r": 12,
+         "done": false
+        }
+       }
+      },
+      {
+       "w": 0,
+       "r": 24,
+       "sec": null,
+       "done": false,
+       "warmup": false,
+       "sides": {
+        "L": {
+         "w": 0,
+         "r": 12,
+         "done": false
+        },
+        "R": {
+         "w": 0,
+         "r": 12,
+         "done": false
+        }
+       }
+      }
+     ],
+     "perSide": true,
+     "step": 1.25,
+     "muscles": {
+      "abs": 1,
+      "obliques": 0.4,
+      "front-delts": 0.4
+     }
+    },
+    {
+     "id": "1470",
+     "name": "Prancha Lateral",
+     "mode": "time",
+     "restSec": 45,
+     "last": null,
+     "sets": [
+      {
+       "w": 0,
+       "r": null,
+       "sec": 30,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": 0,
+       "r": null,
+       "sec": 30,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": 0,
+       "r": null,
+       "sec": 30,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": 0,
+       "r": null,
+       "sec": 30,
+       "done": false,
+       "warmup": false
+      }
+     ],
+     "bodyweight": true,
+     "perSide": true,
+     "step": 1.25,
+     "muscles": {
+      "obliques": 1,
+      "side-delts": 0.4,
+      "gluteal": 0.4,
+      "abs": 0.4
+     }
+    }
+   ],
+   "muscleNames": {
+    "abs": "Abdominais",
+    "hip-flexors": "Flexores do quadril",
+    "lower-back": "Lombar",
+    "obliques": "Oblíquos",
+    "front-delts": "Deltoide anterior",
+    "side-delts": "Deltoide lateral",
+    "gluteal": "Glúteos"
+   },
+   "healthType": "strength_training"
+  },
+  {
+   "routineIds": [
+    "puxar"
+   ],
+   "name": "Puxar: costas, ombro posterior e bíceps",
+   "entries": [
+    {
+     "id": "2291",
+     "name": "Puxada Alta Pegada Aberta No Cabo",
+     "mode": "reps",
+     "restSec": 120,
+     "last": null,
+     "sets": [
+      {
+       "w": null,
+       "r": 12,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": null,
+       "r": 12,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": null,
+       "r": 12,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      }
+     ],
+     "step": 1.25,
+     "muscles": {
+      "lats": 1,
+      "biceps": 0.4,
+      "upper-back": 0.4,
+      "forearm": 0.4
+     }
+    },
+    {
+     "id": "9698",
+     "name": "Remada Com Apoio No Peito Com Halteres",
+     "mode": "reps",
+     "restSec": 120,
+     "last": null,
+     "sets": [
+      {
+       "w": null,
+       "r": 12,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": null,
+       "r": 12,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": null,
+       "r": 12,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      }
+     ],
+     "step": 1.25,
+     "muscles": {
+      "upper-back": 1,
+      "lats": 0.4,
+      "rear-delts": 0.4,
+      "biceps": 0.4
+     }
+    },
+    {
+     "id": "0154",
+     "name": "Crucifixo Invertido Crossover No Cabo",
+     "mode": "reps",
+     "restSec": 75,
+     "last": null,
+     "sets": [
+      {
+       "w": null,
+       "r": 15,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": null,
+       "r": 15,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": null,
+       "r": 15,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      }
+     ],
+     "step": 1.25,
+     "muscles": {
+      "rear-delts": 1,
+      "trapezius": 0.4,
+      "upper-back": 0.4
+     }
+    },
+    {
+     "id": "0372",
+     "name": "Rosca Scott Com Halteres",
+     "mode": "reps",
+     "restSec": 90,
+     "last": null,
+     "sets": [
+      {
+       "w": null,
+       "r": 12,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": null,
+       "r": 12,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": null,
+       "r": 12,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      }
+     ],
+     "step": 1.25,
+     "muscles": {
+      "biceps": 1,
+      "forearm": 0.4
+     }
+    },
+    {
+     "id": "0313",
+     "name": "Rosca Martelo Com Halteres",
+     "mode": "reps",
+     "restSec": 75,
+     "last": null,
+     "sets": [
+      {
+       "w": null,
+       "r": 12,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": null,
+       "r": 12,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      }
+     ],
+     "step": 1.25,
+     "muscles": {
+      "biceps": 1,
+      "forearm": 0.4
+     }
+    }
+   ],
+   "muscleNames": {
+    "lats": "Dorsais",
+    "biceps": "Bíceps",
+    "upper-back": "Parte superior das costas",
+    "forearm": "Antebraços",
+    "rear-delts": "Deltoide posterior",
+    "trapezius": "Trapézio"
+   },
+   "healthType": "strength_training"
+  },
+  {
+   "routineIds": [
+    "pernas2"
+   ],
+   "name": "Pernas 2: posterior e glúteo",
+   "entries": [
+    {
+     "id": "0599",
+     "name": "Cadeira Flexora (Máquina)",
+     "mode": "reps",
+     "restSec": 120,
+     "last": null,
+     "sets": [
+      {
+       "w": null,
+       "r": 12,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": null,
+       "r": 12,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": null,
+       "r": 12,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      }
+     ],
+     "step": 1.25,
+     "muscles": {
+      "hamstring": 1,
+      "calves": 0.4,
+      "adductors": 0.4
+     }
+    },
+    {
+     "id": "1060",
+     "name": "Elevação Pélvica Com Barra",
+     "mode": "reps",
+     "restSec": 120,
+     "last": null,
+     "sets": [
+      {
+       "w": null,
+       "r": 12,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": null,
+       "r": 12,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": null,
+       "r": 12,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      }
+     ],
+     "step": 1.25,
+     "muscles": {
+      "gluteal": 1,
+      "hamstring": 0.4,
+      "quadriceps": 0.4,
+      "abs": 0.4
+     }
+    },
+    {
+     "id": "2267",
+     "name": "Leg Press Sentado Na Máquina",
+     "mode": "reps",
+     "restSec": 120,
+     "last": null,
+     "sets": [
+      {
+       "w": null,
+       "r": 12,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": null,
+       "r": 12,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      }
+     ],
+     "step": 1.25,
+     "muscles": {
+      "quadriceps": 1,
+      "gluteal": 1,
+      "adductors": 1,
+      "hamstring": 0.4
+     }
+    },
+    {
+     "id": "2290",
+     "name": "Agachamento Búlgaro Com Halteres",
+     "mode": "reps",
+     "restSec": 90,
+     "last": null,
+     "sets": [
+      {
+       "w": 0,
+       "r": 20,
+       "sec": null,
+       "done": false,
+       "warmup": false,
+       "sides": {
+        "L": {
+         "w": 0,
+         "r": 10,
+         "done": false
+        },
+        "R": {
+         "w": 0,
+         "r": 10,
+         "done": false
+        }
+       }
+      },
+      {
+       "w": 0,
+       "r": 20,
+       "sec": null,
+       "done": false,
+       "warmup": false,
+       "sides": {
+        "L": {
+         "w": 0,
+         "r": 10,
+         "done": false
+        },
+        "R": {
+         "w": 0,
+         "r": 10,
+         "done": false
+        }
+       }
+      }
+     ],
+     "perSide": true,
+     "step": 1.25,
+     "muscles": {
+      "quadriceps": 1,
+      "gluteal": 0.4,
+      "hamstring": 0.4,
+      "adductors": 0.4,
+      "abs": 0.4
+     }
+    },
+    {
+     "id": "0594",
+     "name": "Panturrilha Sentada Na Máquina",
+     "mode": "reps",
+     "restSec": 60,
+     "last": null,
+     "sets": [
+      {
+       "w": null,
+       "r": 15,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": null,
+       "r": 15,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": null,
+       "r": 15,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      }
+     ],
+     "step": 1.25,
+     "muscles": {
+      "calves": 1
+     }
+    },
+    {
+     "id": "0872",
+     "name": "Abdominal Reverso",
+     "mode": "reps",
+     "restSec": 60,
+     "last": null,
+     "sets": [
+      {
+       "w": null,
+       "r": 15,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": null,
+       "r": 15,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": null,
+       "r": 15,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      }
+     ],
+     "bodyweight": true,
+     "step": 1.25,
+     "muscles": {
+      "abs": 1,
+      "hip-flexors": 0.4
+     }
+    }
+   ],
+   "muscleNames": {
+    "hamstring": "Isquiotibiais",
+    "calves": "Panturrilhas",
+    "adductors": "Adutores",
+    "gluteal": "Glúteos",
+    "quadriceps": "Quadríceps",
+    "abs": "Abdominais",
+    "hip-flexors": "Flexores do quadril"
+   },
+   "healthType": "strength_training"
+  },
+  {
+   "routineIds": [
+    "superior"
+   ],
+   "name": "Superior completo",
+   "entries": [
+    {
+     "id": "0314",
+     "name": "Supino Inclinado Com Halteres",
+     "mode": "reps",
+     "restSec": 120,
+     "last": null,
+     "sets": [
+      {
+       "w": null,
+       "r": 12,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": null,
+       "r": 12,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": null,
+       "r": 12,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      }
+     ],
+     "step": 1.25,
+     "muscles": {
+      "chest": 1,
+      "front-delts": 0.4,
+      "triceps": 0.4
+     }
+    },
+    {
+     "id": "7583",
+     "name": "Puxada Alta Pegada Neutra No Cabo",
+     "mode": "reps",
+     "restSec": 120,
+     "last": null,
+     "sets": [
+      {
+       "w": null,
+       "r": 12,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": null,
+       "r": 12,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": null,
+       "r": 12,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      }
+     ],
+     "step": 1.25,
+     "muscles": {
+      "lats": 1,
+      "biceps": 0.4,
+      "upper-back": 0.4,
+      "forearm": 0.4
+     }
+    },
+    {
+     "id": "0861",
+     "name": "Remada Sentada No Cabo",
+     "mode": "reps",
+     "restSec": 120,
+     "last": null,
+     "sets": [
+      {
+       "w": null,
+       "r": 12,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": null,
+       "r": 12,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      }
+     ],
+     "step": 1.25,
+     "muscles": {
+      "lats": 1,
+      "upper-back": 1,
+      "biceps": 0.4,
+      "rear-delts": 0.4,
+      "forearm": 0.4
+     }
+    },
+    {
+     "id": "0178",
+     "name": "Elevação Lateral No Cabo",
+     "mode": "reps",
+     "restSec": 75,
+     "last": null,
+     "sets": [
+      {
+       "w": null,
+       "r": 15,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": null,
+       "r": 15,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": null,
+       "r": 15,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      }
+     ],
+     "step": 1.25,
+     "muscles": {
+      "side-delts": 1,
+      "trapezius": 0.4,
+      "triceps": 0.4
+     }
+    },
+    {
+     "id": "11763",
+     "name": "Rosca Inclinada Sentado No Cabo",
+     "mode": "reps",
+     "restSec": 75,
+     "last": null,
+     "sets": [
+      {
+       "w": null,
+       "r": 12,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": null,
+       "r": 12,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      }
+     ],
+     "step": 1.25,
+     "muscles": {
+      "biceps": 1,
+      "forearm": 0.4
+     }
+    },
+    {
+     "id": "0201",
+     "name": "Tríceps Pulley No Cabo",
+     "mode": "reps",
+     "restSec": 75,
+     "last": null,
+     "sets": [
+      {
+       "w": null,
+       "r": 12,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      },
+      {
+       "w": null,
+       "r": 12,
+       "sec": null,
+       "done": false,
+       "warmup": false
+      }
+     ],
+     "step": 1.25,
+     "muscles": {
+      "triceps": 1,
+      "forearm": 0.4
+     }
+    }
+   ],
+   "muscleNames": {
+    "chest": "Peito",
+    "front-delts": "Deltoide anterior",
+    "triceps": "Tríceps",
+    "lats": "Dorsais",
+    "biceps": "Bíceps",
+    "upper-back": "Parte superior das costas",
+    "forearm": "Antebraços",
+    "rear-delts": "Deltoide posterior",
+    "side-delts": "Deltoide lateral",
+    "trapezius": "Trapézio"
+   },
+   "healthType": "strength_training"
+  }
+ ],
+ "semana": {
+  "0": 0,
+  "1": 1,
+  "2": 2,
+  "3": 3,
+  "4": 4,
+  "5": 5,
+  "6": 6
+ },
+ "settings": {
+  "lang": "pt-BR",
+  "weighIn": false,
+  "health": false,
+  "restHaptics": true,
+  "crown": "weight",
+  "accent": "#ff6b00",
+  "onAccent": "#000000",
+  "show": {
+   "zones": false
+  }
+ }
+}

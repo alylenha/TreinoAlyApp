@@ -1,0 +1,436 @@
+{
+ "opengym_plan": 1,
+ "exported": "2026-12-29",
+ "name": "Treino do Aly",
+ "unit": "kg",
+ "week": {
+  "0": [
+   "leve"
+  ],
+  "1": [
+   "pernas1"
+  ],
+  "2": [
+   "empurrar"
+  ],
+  "3": [
+   "core"
+  ],
+  "4": [
+   "puxar"
+  ],
+  "5": [
+   "pernas2"
+  ],
+  "6": [
+   "superior"
+  ]
+ },
+ "routines": [
+  {
+   "id": "pernas1",
+   "name": "Pernas 1: quadríceps",
+   "emoji": "legs",
+   "note": "Dia de pilates e natação. Se der, separe a musculação das aulas por algumas horas.\nNo agachamento e no terra romeno, pare com 1 a 2 repetições na reserva.",
+   "ex": [
+    {
+     "id": "0043",
+     "sets": 3,
+     "reps": 8,
+     "repsMin": 6,
+     "prog": "double",
+     "restSec": 180,
+     "note": "Pare com 1 a 2 repetições na reserva. Desça com controle até onde a lombar continuar neutra.",
+     "subs": [
+      "2267"
+     ]
+    },
+    {
+     "id": "0085",
+     "sets": 3,
+     "reps": 10,
+     "repsMin": 8,
+     "prog": "double",
+     "restSec": 150,
+     "note": "Leve o quadril para trás, joelhos quase retos, até sentir alongar o posterior. Não precisa ir ao chão.",
+     "subs": [
+      "0749"
+     ]
+    },
+    {
+     "id": "0585",
+     "sets": 3,
+     "reps": 15,
+     "repsMin": 10,
+     "prog": "double",
+     "restSec": 90,
+     "note": "Encosto mais reclinado, se a máquina permitir. Deixe 2 repetições na reserva na 1ª série, 1 na 2ª e 0 a 1 na 3ª."
+    },
+    {
+     "id": "0599",
+     "sets": 2,
+     "reps": 12,
+     "repsMin": 10,
+     "prog": "double",
+     "restSec": 90,
+     "note": "Incline o tronco à frente com a lombar neutra. Segure a volta.",
+     "subs": [
+      "0586"
+     ]
+    },
+    {
+     "id": "0605",
+     "sets": 3,
+     "reps": 15,
+     "repsMin": 10,
+     "prog": "double",
+     "restSec": 60,
+     "note": "Desça até alongar bem. Não precisa subir até a ponta do pé.",
+     "subs": [
+      "2289"
+     ]
+    }
+   ],
+   "prog": "double"
+  },
+  {
+   "id": "empurrar",
+   "name": "Empurrar: peito, ombro e tríceps",
+   "emoji": "barbell",
+   "note": "Primeiro o supino pesado, depois os isolados com alongamento e volta controlada.",
+   "ex": [
+    {
+     "id": "0025",
+     "sets": 3,
+     "reps": 8,
+     "repsMin": 6,
+     "prog": "double",
+     "restSec": 180,
+     "note": "Pare com 1 a 2 repetições na reserva. Use as travas de segurança ou peça ajuda.",
+     "subs": [
+      "0577"
+     ]
+    },
+    {
+     "id": "3869",
+     "sets": 3,
+     "reps": 12,
+     "repsMin": 10,
+     "prog": "double",
+     "restSec": 90,
+     "note": "Banco um pouco à frente dos cabos, para alongar bem o peito. Deixe 2 repetições na reserva na 1ª série, 1 na 2ª e 0 a 1 na 3ª.",
+     "subs": [
+      "0596"
+     ]
+    },
+    {
+     "id": "0334",
+     "sets": 3,
+     "reps": 15,
+     "repsMin": 12,
+     "prog": "double",
+     "restSec": 75,
+     "note": "Suba para os lados sem balanço e segure a descida. Deixe 2 repetições na reserva na 1ª série, 1 na 2ª e 0 a 1 na 3ª.",
+     "subs": [
+      "0584"
+     ]
+    },
+    {
+     "id": "0194",
+     "sets": 3,
+     "reps": 12,
+     "repsMin": 10,
+     "prog": "double",
+     "restSec": 90,
+     "note": "Um pé à frente do outro. Alongue bem atrás da cabeça. Deixe 2 repetições na reserva na 1ª série, 1 na 2ª e 0 a 1 na 3ª."
+    }
+   ],
+   "prog": "double"
+  },
+  {
+   "id": "core",
+   "name": "Core leve",
+   "emoji": "abs",
+   "note": "Dia leve, junto com pilates e natação. Uns 15 minutos, sem chegar à falha. Se estiver sem energia, pule.",
+   "ex": [
+    {
+     "id": "0276",
+     "sets": 2,
+     "reps": 20,
+     "prog": "off",
+     "restSec": 45,
+     "note": "10 de cada lado, devagar, com a lombar encostada no chão.",
+     "side": true
+    },
+    {
+     "id": "1202",
+     "sets": 2,
+     "reps": 24,
+     "prog": "off",
+     "restSec": 45,
+     "note": "12 de cada lado. O tronco não gira.",
+     "side": true
+    },
+    {
+     "id": "1470",
+     "mode": "time",
+     "sets": 2,
+     "sec": 30,
+     "prog": "off",
+     "restSec": 45,
+     "note": "30 segundos de cada lado.",
+     "side": true
+    }
+   ],
+   "prog": "off"
+  },
+  {
+   "id": "puxar",
+   "name": "Puxar: costas, ombro posterior e bíceps",
+   "emoji": "pullup",
+   "note": "Nas costas, segure a volta: é onde o músculo alonga.",
+   "ex": [
+    {
+     "id": "2291",
+     "sets": 3,
+     "reps": 12,
+     "repsMin": 8,
+     "prog": "double",
+     "restSec": 120,
+     "note": "Leve a barra ao peito e deixe os braços alongarem em cima. Deixe 2 repetições na reserva na 1ª série, 1 na 2ª e 0 a 1 na 3ª."
+    },
+    {
+     "id": "9698",
+     "sets": 3,
+     "reps": 12,
+     "repsMin": 8,
+     "prog": "double",
+     "restSec": 120,
+     "note": "Deixe as escápulas abrirem embaixo e aproxime-as em cima. Deixe 2 repetições na reserva na 1ª série, 1 na 2ª e 0 a 1 na 3ª.",
+     "subs": [
+      "1350"
+     ]
+    },
+    {
+     "id": "0154",
+     "sets": 3,
+     "reps": 15,
+     "repsMin": 12,
+     "prog": "double",
+     "restSec": 75,
+     "note": "Pense em varrer para fora, sem puxar. Deixe 2 repetições na reserva na 1ª série, 1 na 2ª e 0 a 1 na 3ª.",
+     "subs": [
+      "0602"
+     ]
+    },
+    {
+     "id": "0372",
+     "sets": 3,
+     "reps": 12,
+     "repsMin": 8,
+     "prog": "double",
+     "restSec": 90,
+     "note": "Desça até quase estender o braço, com controle. Deixe 2 repetições na reserva na 1ª série, 1 na 2ª e 0 a 1 na 3ª.",
+     "subs": [
+      "0592"
+     ]
+    },
+    {
+     "id": "0313",
+     "sets": 2,
+     "reps": 12,
+     "repsMin": 10,
+     "prog": "double",
+     "restSec": 75,
+     "note": "Sem balançar o tronco."
+    }
+   ],
+   "prog": "double"
+  },
+  {
+   "id": "pernas2",
+   "name": "Pernas 2: posterior e glúteo",
+   "emoji": "legs",
+   "note": "Dia de pilates e natação. Começa pelo posterior, que descansou desde segunda.",
+   "ex": [
+    {
+     "id": "0599",
+     "sets": 3,
+     "reps": 12,
+     "repsMin": 8,
+     "prog": "double",
+     "restSec": 120,
+     "note": "Incline o tronco à frente com a lombar neutra. Deixe 2 repetições na reserva na 1ª série, 1 na 2ª e 0 a 1 na 3ª.",
+     "subs": [
+      "0586"
+     ]
+    },
+    {
+     "id": "1060",
+     "sets": 3,
+     "reps": 12,
+     "repsMin": 8,
+     "prog": "double",
+     "restSec": 120,
+     "note": "Suba até alinhar tronco e coxas, sem arquear a lombar. Deixe 2 repetições na reserva na 1ª série, 1 na 2ª e 0 a 1 na 3ª.",
+     "subs": [
+      "2146"
+     ]
+    },
+    {
+     "id": "2267",
+     "sets": 2,
+     "reps": 12,
+     "repsMin": 10,
+     "prog": "double",
+     "restSec": 120,
+     "note": "Desça até onde o quadril não sair do encosto."
+    },
+    {
+     "id": "2290",
+     "sets": 2,
+     "reps": 20,
+     "repsMin": 16,
+     "prog": "double",
+     "restSec": 90,
+     "note": "8 a 10 com cada perna. Comece leve.",
+     "side": true
+    },
+    {
+     "id": "0594",
+     "sets": 3,
+     "reps": 15,
+     "repsMin": 10,
+     "prog": "double",
+     "restSec": 60,
+     "note": "Desça até alongar bem.",
+     "subs": [
+      "2289"
+     ]
+    },
+    {
+     "id": "0872",
+     "sets": 3,
+     "reps": 15,
+     "repsMin": 10,
+     "prog": "double",
+     "restSec": 60,
+     "note": "Suba o quadril com o abdômen, sem embalo."
+    }
+   ],
+   "prog": "double"
+  },
+  {
+   "id": "superior",
+   "name": "Superior completo",
+   "emoji": "dumbbell",
+   "note": "Segundo estímulo da semana para a parte de cima. Se quiser dar ênfase a um músculo, comece por ele.",
+   "ex": [
+    {
+     "id": "0314",
+     "sets": 3,
+     "reps": 12,
+     "repsMin": 8,
+     "prog": "double",
+     "restSec": 120,
+     "note": "Banco a uns 30 graus. Deixe 2 repetições na reserva na 1ª série, 1 na 2ª e 0 a 1 na 3ª.",
+     "subs": [
+      "1299"
+     ]
+    },
+    {
+     "id": "7583",
+     "sets": 3,
+     "reps": 12,
+     "repsMin": 8,
+     "prog": "double",
+     "restSec": 120,
+     "note": "Pegada neutra. Alongue bem em cima. Deixe 2 repetições na reserva na 1ª série, 1 na 2ª e 0 a 1 na 3ª."
+    },
+    {
+     "id": "0861",
+     "sets": 2,
+     "reps": 12,
+     "repsMin": 8,
+     "prog": "double",
+     "restSec": 120,
+     "note": "Tronco parado. Segure a volta.",
+     "subs": [
+      "1350"
+     ]
+    },
+    {
+     "id": "0178",
+     "sets": 3,
+     "reps": 15,
+     "repsMin": 12,
+     "prog": "double",
+     "restSec": 75,
+     "note": "Cabo por baixo, volta controlada. Deixe 2 repetições na reserva na 1ª série, 1 na 2ª e 0 a 1 na 3ª.",
+     "subs": [
+      "0334"
+     ]
+    },
+    {
+     "id": "11763",
+     "sets": 2,
+     "reps": 12,
+     "repsMin": 10,
+     "prog": "double",
+     "restSec": 75,
+     "note": "Braços atrás do tronco, para alongar o bíceps.",
+     "subs": [
+      "0318"
+     ]
+    },
+    {
+     "id": "0201",
+     "sets": 2,
+     "reps": 12,
+     "repsMin": 10,
+     "prog": "double",
+     "restSec": 75,
+     "note": "Cotovelos parados ao lado do corpo."
+    }
+   ],
+   "prog": "double"
+  },
+  {
+   "id": "leve",
+   "name": "Recuperação",
+   "emoji": "heart",
+   "note": "Opcional. Se o rendimento caiu ou você dormiu mal, descanse por completo.",
+   "ex": [
+    {
+     "id": "0828",
+     "mode": "cardio",
+     "sets": 1,
+     "min": 20,
+     "speed": 5,
+     "prog": "off",
+     "note": "Ritmo de conversa."
+    },
+    {
+     "id": "1241",
+     "sets": 2,
+     "reps": 16,
+     "prog": "off",
+     "restSec": 45,
+     "note": "8 de cada lado, devagar.",
+     "side": true
+    },
+    {
+     "id": "0463",
+     "mode": "time",
+     "sets": 2,
+     "sec": 30,
+     "prog": "off",
+     "restSec": 45,
+     "note": "Corpo alinhado, sem prender a respiração."
+    }
+   ],
+   "prog": "off"
+  }
+ ],
+ "customEx": []
+}
