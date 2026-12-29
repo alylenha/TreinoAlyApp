@@ -28,6 +28,7 @@ import Hoje from './Hoje.jsx'
 import Plano from './Plano.jsx'
 import Ficha from './Ficha.jsx'
 import Evolucao from './Evolucao.jsx'
+import Meta, { PlanoDaMeta } from './Meta.jsx'
 import Treino from './Treino.jsx'
 import Ajustes from './Ajustes.jsx'
 import { receberVolta, terminarVolta } from './google.js'
@@ -116,6 +117,8 @@ function Tela() {
           <Route path="/plan" element={<Plano />} />
           <Route path="/plan/r/:id" element={<Ficha />} />
           <Route path="/evolucao" element={<Evolucao />} />
+          <Route path="/evolucao/meta" element={<Meta />} />
+          <Route path="/evolucao/plano" element={<PlanoDaMeta />} />
           <Route path="/workout" element={S.active ? <Treino /> : <Navigate to="/home" replace />} />
           <Route path="/settings" element={<Ajustes />} />
           <Route path="*" element={<Navigate to="/home" replace />} />

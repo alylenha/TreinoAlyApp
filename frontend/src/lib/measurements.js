@@ -15,6 +15,8 @@ export const MEASUREMENT_FIELDS = [
   { key: 'forearmRight', label: 'Right forearm', group: 'Arms' },
   { key: 'wristLeft', label: 'Left wrist', group: 'Arms', optional: true },
   { key: 'wristRight', label: 'Right wrist', group: 'Arms', optional: true },
+  // Personal build: around the widest part of the upper thighs, both legs together (the body figure's saddlebag area).
+  { key: 'culote', label: 'Culote', group: 'Legs', optional: true },
   { key: 'thighLeft', label: 'Left thigh', group: 'Legs' },
   { key: 'thighRight', label: 'Right thigh', group: 'Legs' },
   { key: 'calfLeft', label: 'Left calf', group: 'Legs' },

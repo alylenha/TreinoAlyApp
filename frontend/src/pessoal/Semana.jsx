@@ -6,6 +6,7 @@ import { closeThenNav } from '../lib/nav.js'
 import Icon from '../components/Icon.jsx'
 import { Button } from '../components/ui.jsx'
 import { moverNaSemana, partesDoNome } from './dados.ts'
+import { aulasDo } from './planoDaMeta.ts'
 import { abrir, Linha } from './comum.jsx'
 import { tique } from './tato.jsx'
 
@@ -130,6 +131,7 @@ export default function Semana({ ordem, onEscolher }) {
         return <div key={dia} data-dia={dia} role="group" aria-label={DIAS[dia] + (dia === hoje ? ', hoje' : '')}
           className={'pp-col' + (dia === hoje ? ' hoje' : '') + (arraste?.alvo === dia ? ' alvo' : '')}>
           <div className="pp-col-t">{DIAS[dia]}{dia === hoje && <span>Hoje</span>}</div>
+          {aulasDo(S, dia).map(a => <div key={a.tipo} className="pp-aula">{a.nome}</div>)}
           {ids.map(id => {
             const r = S.routines.find(x => x.id === id)
             const [titulo, detalhe] = partesDoNome(r.name)

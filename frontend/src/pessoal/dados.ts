@@ -131,6 +131,7 @@ export const CIRCUNFERENCIAS: Medida[] = [
   { key: 'chest', nome: 'Peito', unidade: 'cm' },
   { key: 'waist', nome: 'Cintura', unidade: 'cm' },
   { key: 'hips', nome: 'Quadril', unidade: 'cm' },
+  { key: 'culote', nome: 'Culote', unidade: 'cm' },
   { key: 'upperArmRight', nome: 'Braço direito', unidade: 'cm' },
   { key: 'upperArmLeft', nome: 'Braço esquerdo', unidade: 'cm' },
   { key: 'thighRight', nome: 'Coxa direita', unidade: 'cm' },

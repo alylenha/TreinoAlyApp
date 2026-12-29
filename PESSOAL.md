@@ -14,6 +14,11 @@ Tudo fica atrás de `VITE_PERSONAL=1`; sem ela o build é o openGym original.
   abre a lista de dias. Cada ficha é um card com os exercícios dentro.
 - Cronômetro circular no treino (`Mostrador.jsx`): o centro começa e termina a série, o anel gira para mudar peso e
   repetições. Os toques vibram (`tato.jsx`) e o som vem desligado; volta em Ajustes.
+- Boneco com as medidas (`Boneco.jsx`): os contornos do MuscleMap são movidos ponto a ponto (`forma.ts`, `corpo.ts`) conforme
+  peso, gordura e circunferências, com as diferenças ampliadas 1,5 vez. O que falta medir é estimado. Os arquivos originais
+  não mudam. "Culote" é um campo novo em `lib/measurements.js`.
+- Meta (`Meta.jsx`): puxar as áreas do boneco define a meta, com limites e avisos; `planoDaMeta.ts` monta por regras fixas a
+  semana de musculação, pilates e natação. Só entra na semana depois do ok, e dá para voltar à semana de antes.
 - Abre direto no app, sem conta e sem servidor. Os dados ficam só no aparelho.
 - Horários de musculação, pilates e natação em Plano (`Horarios.jsx`), levados para a agenda Google (`google.js`, contas em
   `agenda.ts`). O app entra direto no Google pelo navegador, sem servidor, e só mexe na agenda "Treinos", que ele cria. O

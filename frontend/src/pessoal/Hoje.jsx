@@ -12,6 +12,7 @@ import { historico } from './dados.ts'
 import { salvarBackup } from './backup.js'
 import { abrirAula } from './Aula.jsx'
 import { abrirFeito, Linha } from './comum.jsx'
+import { aulasDo } from './planoDaMeta.ts'
 
 const DIAS = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S']
 
@@ -41,6 +42,7 @@ export default function Hoje() {
   const inicio = new Date(agora)
   inicio.setDate(agora.getDate() - weekDayOffset(agora.getDay(), weekStartOf(S)))
   const semana = Array.from({ length: 7 }, (_, i) => { const d = new Date(inicio); d.setDate(inicio.getDate() + i); return d })
+  const aulas = aulasDo(S, agora.getDay()).filter(a => !deHoje.some(f => f.nome === a.nome))
   const escolher = () => useUI.getState().openSheet(close => <EscolherTreino close={close} />)
 
   const [rotulo, titulo, botao, acao] = S.active
@@ -75,6 +77,9 @@ export default function Hoje() {
       {!treinou && !S.routines.length && <button onClick={() => nav('/plan')}>Montar</button>}
     </div>}
     {!S.active && <Button variant="ghost" onClick={escolher}>Fazer outro treino</Button>}
+
+    {aulas.length > 0 && <><h2 className="pp-h">Aulas de hoje</h2>
+      <div className="list">{aulas.map(a => <Linha key={a.tipo} titulo={a.nome} sub={a.texto} onClick={() => abrirAula(a.tipo)} />)}</div></>}
 
     <h2 className="pp-h">Registrar aula</h2>
     <div className="pp-dupla">
