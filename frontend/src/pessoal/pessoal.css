@@ -1,0 +1,61 @@
+/* As telas simples da versão pessoal. Cores, cantos e botões vêm de ../personal.css. */
+#tabbar button{flex:1}
+.pp-h{font-size:var(--fs-title3);font-weight:600;letter-spacing:-.02em;margin:28px 0 10px}
+.whdr-bar h1{flex:1;text-align:start}
+.whdr-bar h1.grow{margin-inline-start:12px}
+.center p+.btn,.sheet p+.btn{margin-top:18px}
+p+.list{margin-top:12px}
+.pp-ex-top .grow{flex:1;min-width:0}
+.pp-linha{width:100%;background:none;border:0;color:inherit;font:inherit;text-align:start}
+.pp-linha .tt,.pp-linha .ss,.pp-ex-top .tt,.pp-ex-top .ss{display:block}
+.pp-valor{font-weight:600;white-space:nowrap}
+
+.pp-hoje{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:18px 0 6px;padding:20px;border-radius:var(--r-card);background:var(--hot);color:var(--on-acc)}
+.pp-hoje.calmo{background:var(--surface);color:var(--label)}
+.pp-hoje .pp-tit{font-size:var(--fs-title3);font-weight:600;letter-spacing:-.03em;line-height:1.2;margin:2px 0}
+.pp-hoje .pp-rot{font-size:var(--fs-footnote)}
+.pp-hoje button{flex:none;min-height:48px;padding:0 20px;border:0;border-radius:99px;background:#0d0d0d;color:#fff;font:inherit;font-weight:600}
+
+.pp-dupla{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pp-dupla button{display:flex;align-items:center;gap:10px;min-height:64px;padding:0 18px;border:0;border-radius:var(--r-card);background:var(--surface);color:inherit;font:inherit;font-weight:600}
+.pp-dupla button .ic,.pp-dupla button svg{font-size:22px;color:var(--acc-ink)}
+
+.pp-form{display:grid;gap:10px;margin:14px 0}
+.pp-form>*{display:grid;grid-template-columns:minmax(0,1fr) 156px;align-items:center;gap:12px;min-height:46px}
+.pp-form small{display:block;color:var(--label-2)}
+.pp-un{display:grid;grid-template-columns:1fr 26px;align-items:center;gap:8px;color:var(--label-2)}
+.pp-un .input{text-align:center;min-width:0;color:var(--label)}
+
+.pp-nome{font-size:var(--fs-title3);font-weight:600;min-width:0;flex:1}
+.pp-ex{padding:0!important;overflow:hidden;margin-bottom:10px}
+.pp-ex-top{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:12px 16px;background:none;border:0;color:inherit;font:inherit;text-align:start}
+.pp-ex-top .tt{font-weight:600}
+.pp-ex.aberto{padding-bottom:16px!important}
+.pp-ex.aberto>:not(.pp-ex-top){margin-inline:16px}
+.pp-ex.aberto>textarea{width:calc(100% - 32px)}
+.pp-ex.pronto:not(.aberto) .tt{color:var(--label-2)}
+.pp-certo{color:var(--green);font-size:24px}
+.pp-acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pp-acoes button{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:0;border-radius:99px;background:var(--surface-2);color:inherit;font:inherit;font-size:var(--fs-subhead)}
+.pp-acoes button:disabled{opacity:.4}
+
+.pp-treino .hdr{gap:10px}
+.pp-cab{flex:1;min-width:0;display:flex;flex-direction:column}
+.pp-cab b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp-foto{display:flex;align-items:center;gap:12px;padding:0;background:none;border:0;color:inherit;font:inherit;text-align:start}
+.pp-foto b{color:var(--acc-ink)}
+.pp-nota{font-size:var(--fs-footnote);color:var(--label-2);margin-block:10px 0}
+.pp-series{margin-top:14px;display:grid;gap:8px}
+.pp-serie{display:flex;align-items:center;gap:10px}
+.pp-serie>.input{flex:1;min-width:0;height:48px;text-align:center;font-size:1.25rem;font-weight:600;padding:0 6px}
+.pp-serie.cab{font-size:var(--fs-caption);color:var(--label-2);padding-inline-end:44px}
+.pp-series[data-tempo] .pp-serie.cab{padding-inline-end:96px}
+.pp-serie.cab>span:not(.pp-num){flex:1;text-align:center}
+.pp-num{flex:none;width:38px;text-align:center;font-weight:600;color:var(--label-2)}
+.pp-serie.cab .pp-num{font-weight:400}
+.pp-num small{display:block;font-weight:400;font-size:var(--fs-caption)}
+.pp-serie.feita>.input{opacity:.55}
+.pp-ok{font-size:44px;color:var(--green);display:flex;justify-content:center}
+
+/* descanso: só o tempo, mais 15 segundos e pular */
+:root[data-personal] #timer.rest .acts>:is(.pause,.pause-slot,.adj:first-child){display:none}

@@ -66,6 +66,7 @@ export const SPORT_LOAD = {
 const isMap = v => !!v && typeof v === 'object' && !Array.isArray(v)
 const ISO = /^\d{4}-\d{2}-\d{2}$/
 const roundKm = v => Math.round(v * 100) / 100
+const roundSwimKm = v => Math.round(v * 1000) / 1000   // a swim to the metre: one length of a 25 m pool counts
 
 /** One stored entry read back: { d, sport, min, km?, at?, title?, src } or null for a cleared or broken one. */
 export function readActivity(entry) {
@@ -79,7 +80,7 @@ export function readActivity(entry) {
   const note = typeof entry.note === 'string' ? entry.note.trim().slice(0, NOTE_MAX) : ''
   return {
     d: entry.d, sport, min: Math.min(ACTIVITY_MIN_MAX, min),
-    ...(km > 0 && km < 1000 ? { km: roundKm(km) } : {}),
+    ...(km > 0 && km < 1000 ? { km: sport === 'swim' ? roundSwimKm(km) : roundKm(km) } : {}),
     ...(at > 0 ? { at } : {}),
     ...(title ? { title } : {}),
     ...(note ? { note } : {}),

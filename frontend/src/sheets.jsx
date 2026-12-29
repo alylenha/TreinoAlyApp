@@ -1,3 +1,4 @@
+import { PERSONAL } from './lib/personal.ts'
 import { tempoSheet } from './components/Tempo.jsx'
 import { useCircuit } from './store/useCircuit.js'
 import { CircuitResults } from './components/CircuitCard.jsx'
@@ -3638,7 +3639,8 @@ export function importPlanFile(f, onRead) {
 export const planImportSheet = bundle => ui().openSheet(close => <PlanImport bundle={bundle} close={close} />)
 
 function PlanImport({ bundle, close }) {
-  const [schedule, setSchedule] = useState(false)
+  // Personal build: with an empty week the file's own schedule is what you came for.
+  const [schedule, setSchedule] = useState(() => PERSONAL && !Object.keys(S().week || {}).length)
   const apply = () => {
     update(s => mergePlan(s, bundle, { schedule, rename: true }))
     close()
@@ -5222,7 +5224,8 @@ export function finishWorkoutSheet({ onDiscard } = {}) {
 // `end` and `auto` (lib/forgotten-workout.js): a workout that ended by itself is saved ending at
 // its last set plus the usual rest, marked as such, and can be reopened for 24 hours.
 export const finishWorkoutNow = (opts) => doFinishWorkout(opts && typeof opts === 'object' && !opts.nativeEvent ? opts : undefined)
-function doFinishWorkout({ end: endAt, auto, kcal } = {}) {
+// `summary` (src/pessoal/Treino.jsx): draws the end of the workout in place of FinishSummary.
+function doFinishWorkout({ end: endAt, auto, kcal, summary } = {}) {
   // A circuit's clock still running (store/useCircuit.js) stops first, so its result is saved too.
   useCircuit.getState().wrapUp()
   const st = S()
@@ -5297,6 +5300,7 @@ function doFinishWorkout({ end: endAt, auto, kcal } = {}) {
   // The workout is saved: a sheet still open about it (the watch's Finish lands while "That's the
   // whole workout!" shows) would ask to finish it again once the summary closes.
   useUI.getState().closeAll()
+  if (summary) { summary(shown, prs); return }
   // What differs from the routines it was started from (#1705), read against the routines as
   // finishing left them. A routine offered there takes its additions along, so "New in this
   // workout" leaves that routine out.

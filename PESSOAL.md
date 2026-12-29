@@ -8,14 +8,20 @@ não comercial e sem alteração: veja [NOTICE.md](NOTICE.md).
 
 Tudo fica atrás de `VITE_PERSONAL=1`; sem ela o build é o openGym original.
 
+- Três telas: **Hoje** (treino do dia, pilates, natação), **Plano** (semana, fichas, importar ficha) e **Evolução**
+  (medidas, mapa dos músculos treinados, histórico). Mais o treino em andamento e os Ajustes (tema e backup).
 - Abre direto no app, sem conta e sem servidor. Os dados ficam só no aparelho.
-- Nasce em português, também sem internet, com os planos prontos traduzidos.
-- Módulos desligados: coach de IA, comunidade, integrações, check-in, temas sazonais, vídeos, relógio e saúde.
-  Configurações → Módulos liga qualquer um de volta.
-- Visual próprio (claro, blocos pretos e um laranja; o tema escuro continua em Aparência): `frontend/src/personal.css`.
-- Pede armazenamento persistente ao navegador e lembra do backup a cada 14 dias.
+- Em português, também sem internet. Pede armazenamento persistente e lembra do backup a cada 14 dias.
+- Visual próprio (claro, blocos pretos e um laranja, com tema escuro): `frontend/src/personal.css`.
 
-O código está em `frontend/src/lib/personal.ts` e `frontend/src/components/BackupReminder.jsx`.
+O código das telas está em `frontend/src/pessoal/`; as contas ficam em `dados.ts`, com testes ao lado. No build pessoal,
+`vite.config.js` troca `App.jsx` por `pessoal/AppPessoal.jsx`. Os dados são os mesmos do openGym, no mesmo formato.
+
+### Trazer um recurso de volta
+
+As telas completas do openGym continuam em `frontend/src/views/`, fora do build. Para voltar com uma, importe-a em
+`pessoal/AppPessoal.jsx` e acrescente a rota. `components/BackupReminder.jsx` e `components/WeekDial.jsx` são da primeira
+versão pessoal e hoje não são usados por ela.
 
 ## Comandos
 

@@ -127,6 +127,8 @@ export default defineConfig({
   // __SEASON_CLOCK__: the seasonal QA date hook (src/lib/season-clock.js), only in a build made
   // with VITE_SEASON_CLOCK=1 for screenshots. false everywhere else, so the hook is compiled out.
   define: { __APP_VERSION__: JSON.stringify(appVersion), __SEASON_CLOCK__: JSON.stringify(process.env.VITE_SEASON_CLOCK === '1') },
+  // The personal build has an app of its own, three simple screens (src/pessoal/AppPessoal.jsx).
+  resolve: process.env.VITE_PERSONAL === '1' ? { alias: [{ find: /^\.\/App\.jsx$/, replacement: fileURLToPath(new URL('./src/pessoal/AppPessoal.jsx', import.meta.url)) }] } : {},
   plugins: [react(), umami, flavor, personalName, swStamp, catalogueMedia],
   base: './',
   server: {
