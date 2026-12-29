@@ -96,3 +96,9 @@ p+.list{margin-top:12px}
 .pp-extra button{min-height:44px;padding:0 16px;border:0;border-radius:99px;background:var(--surface-2);color:var(--label);font:inherit;font-size:var(--fs-subhead)}
 /* com o mostrador na tela, a barra de baixo repetiria o mesmo tempo */
 body.pp-com-mostrador #timer:is(.rest,.working){display:none}
+
+/* A animação do exercício desenhada em canvas (ClipeFluido.jsx) ocupa o lugar do vídeo. */
+.exmedia canvas.catvid{width:100%;height:320px;object-fit:contain;display:block;background:#fff}
+.exmedia.compact canvas.catvid{height:120px}
+.exmedia.mini canvas.catvid{height:84px}
+@media (min-width:900px){.exmedia:not(.compact,.mini) canvas.catvid{height:380px}}

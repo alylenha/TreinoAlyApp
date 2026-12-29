@@ -12,6 +12,8 @@ import { useAnimSources } from './Animations.jsx'
 import { OwnMediaFlip } from './OwnExerciseMedia.jsx'
 import { exMediaOf } from '../lib/ex-media.js'
 import { reducedMotion } from '../lib/seasonal.js'
+import { PERSONAL } from '../lib/personal.ts'
+import ClipeFluido, { useClipeFluido } from '../pessoal/ClipeFluido.jsx'
 
 // Your own photo or video on this built-in exercise (lib/ex-media.js), or null. The raw entry is
 // selected, then read, so the store hands back the same value until it changes.
@@ -78,7 +80,11 @@ function BuiltinMedia({ ex, id, compact, minimizable, sayAs }) {
   const clipSrc = useClipInMemory(clip)
   const mini = minimizable && gifSize === 'mini'
   const hidden = !ex.gif || (minimizable && gifSize === 'off')
-  const hasClip = !hidden && failed == null && !anim.still && Boolean(clip && clipSrc)
+  // Personal build: the clip is drawn on a canvas that blends its few frames (pessoal/clipe.ts).
+  // undefined while it loads (the still stands in), null where it cannot: the plain video plays.
+  const showClip = !hidden && failed == null && !anim.still && Boolean(clip && clipSrc)
+  const fluid = useClipeFluido(clipSrc, PERSONAL && showClip)
+  const hasClip = showClip && fluid === null
   const videoRef = useRef(null)
   useEffect(() => {
     const el = videoRef.current
@@ -123,6 +129,8 @@ function BuiltinMedia({ ex, id, compact, minimizable, sayAs }) {
     <div className={'exmedia' + (compact ? ' compact' : '') + (mini ? ' mini' : '') + (failed === 'all' ? ' broken' : '')} id={id} onClick={onTap}>
       {failed === 'all'
         ? <div className="exmedia-x"><Icon name="dumbbell" /></div>
+        : showClip && fluid
+          ? <ClipeFluido clipe={fluid} tocando={playing} nome={exerciseNameFor(ex)} />
         : hasClip
           // No poster: Android's WebView went back to it at every loop and stalled there (the
           // still below stands in while the clip loads, so nothing is lost without it).
