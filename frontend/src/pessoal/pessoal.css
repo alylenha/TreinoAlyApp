@@ -102,3 +102,38 @@ body.pp-com-mostrador #timer:is(.rest,.working){display:none}
 .exmedia.compact canvas.catvid{height:120px}
 .exmedia.mini canvas.catvid{height:84px}
 @media (min-width:900px){.exmedia:not(.compact,.mini) canvas.catvid{height:380px}}
+
+/* Plano: a semana em colunas */
+.pp-quadro{position:relative;display:flex;gap:8px;margin-inline:-16px;padding:2px 16px 6px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none}
+.pp-quadro::-webkit-scrollbar{display:none}
+.pp-quadro.arrastando{scroll-snap-type:none}
+.pp-col{flex:0 0 152px;scroll-snap-align:center;display:flex;flex-direction:column;gap:8px;min-height:176px;padding:8px;border-radius:var(--r-card);background:var(--surface-2)}
+.pp-col-t{display:flex;align-items:center;justify-content:space-between;min-height:28px;padding-inline:8px 2px;font-weight:600}
+.pp-col-t span{padding:3px 9px;border-radius:99px;background:var(--hot);color:var(--on-acc);font-size:var(--fs-caption)}
+.pp-col.alvo{box-shadow:inset 0 0 0 2px var(--hot)}
+.pp-cartao{display:block;width:100%;min-height:60px;padding:12px;border:0;border-radius:18px;background:var(--surface);color:var(--label);font:inherit;text-align:start;overflow-wrap:break-word;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.pp-cartao b,.pp-cartao small{display:block;line-height:1.25}
+.pp-cartao b{font-weight:600}
+.pp-cartao small{margin-top:3px;font-size:var(--fs-footnote);color:var(--label-2)}
+.pp-col.hoje .pp-cartao{background:var(--ink);color:var(--on-ink)}
+.pp-col.hoje .pp-cartao small{color:var(--on-ink-2)}
+.pp-cartao.saiu{opacity:.3}
+.pp-fantasma{position:fixed;left:0;top:0;z-index:999;pointer-events:none;box-shadow:0 0 0 2px var(--hot),0 18px 40px -12px rgba(0,0,0,.45)}
+.pp-vazio{padding:10px 8px;font-size:var(--fs-footnote);color:var(--label-2)}
+.pp-mais{display:grid;place-items:center;width:100%;min-height:44px;margin-top:auto;border:0;border-radius:18px;background:none;color:var(--label-2);font-size:20px}
+.pp-dica{margin:8px 0 0}
+
+/* Plano: um card por ficha */
+.pp-ficha{padding:0!important;margin-bottom:12px;overflow:hidden}
+.pp-ficha button{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;color:inherit;font:inherit;text-align:start}
+.pp-ficha .grow{flex:1;min-width:0}
+.pp-ficha :is(.tt,.ss,.pp-ficha-t){display:block}
+.pp-ficha-top{padding:18px 16px 14px 18px}
+.pp-ficha-t{font-size:var(--fs-title3);font-weight:600;letter-spacing:-.03em;line-height:1.2}
+.pp-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pp-tag{padding:4px 10px;border-radius:99px;background:var(--surface-2);font-size:var(--fs-caption)}
+.pp-tag.dia{background:var(--ink);color:var(--on-ink)}
+:root[data-personal]:not([data-theme="light"]) .pp-tag.dia{background:#fff;color:#0d0d0d}
+.pp-ficha-ex{padding-bottom:8px}
+.pp-ficha-ex button{min-height:60px;padding:7px 18px}
+.pp-ficha-ex button+button{border-top:1px solid var(--sep-op)}

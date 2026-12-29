@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ajustar, alternarSerie, dentes, giro, passoDe, relogio, gravarMedidas, historico, medidasDoDia, mudarSerie, pontosDe, quadroDeMedidas, textoDaSerie, textoDasSeries, textoDoPlano, valorDaSerie } from './dados.ts'
+import { ajustar, alternarSerie, dentes, giro, passoDe, relogio, gravarMedidas, historico, medidasDoDia, moverNaSemana, mudarSerie, partesDoNome, pontosDe, quadroDeMedidas, textoDaSerie, textoDasSeries, textoDoPlano, valorDaSerie } from './dados.ts'
 import { makeSideSet } from '../lib/workout-model.ts'
 import { withActivity } from '../lib/activities.js'
 import type { Entry, SetRow, State } from '../types/model.ts'
@@ -87,4 +87,32 @@ describe('cronômetro circular', () => {
     expect(ajustar(null, 1, 2.5, 'w')).toBe(2.5)
   })
   it('escreve minutos e segundos', () => { expect([0, 9, 75].map(relogio)).toEqual(['0:00', '0:09', '1:15']) })
+})
+
+describe('semana', () => {
+  it('leva a ficha de um dia para outro e guarda as outras do dia', () => {
+    const week = { 1: ['a', 'b'], 2: 'c' }
+    moverNaSemana(week, 'a', 1, 2)
+    expect(week).toEqual({ 1: ['b'], 2: ['c', 'a'] })
+    moverNaSemana(week, 'b', 1, 5)
+    expect(week).toEqual({ 2: ['c', 'a'], 5: ['b'] })
+  })
+  it('não repete no mesmo dia, e soltar onde estava não muda nada', () => {
+    const week = { 1: ['a'], 2: ['b', 'a'] }
+    moverNaSemana(week, 'a', 2, 2)
+    expect(week).toEqual({ 1: ['a'], 2: ['b', 'a'] })
+    moverNaSemana(week, 'a', 1, 2)
+    expect(week).toEqual({ 2: ['b', 'a'] })
+  })
+  it('só coloca ou só tira', () => {
+    const week = {}
+    moverNaSemana(week, 'a', null, 0)
+    expect(week).toEqual({ 0: ['a'] })
+    moverNaSemana(week, 'a', 0, null)
+    expect(week).toEqual({})
+  })
+})
+
+it('nome da ficha: separa o detalhe depois dos dois-pontos', () => {
+  expect(['Pernas 1: quadríceps', 'Core leve', 'Treino: '].map(partesDoNome)).toEqual([['Pernas 1', 'quadríceps'], ['Core leve', ''], ['Treino: ', '']])
 })

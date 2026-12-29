@@ -99,6 +99,26 @@ export function textoDoPlano(ex: { sets?: number; reps?: number; repsMin?: numbe
   return `${sets} × ${min && min < max ? `${num(min)} a ${num(max)}` : num(max)}${ex.side ? ' por lado' : ''}`
 }
 
+/* ---------- semana e fichas ---------- */
+
+type Semana = Record<string, string | string[] | undefined>
+/** Leva uma ficha de um dia para outro. Sem `de` ela só entra; sem `para` ela só sai. Nunca repete no mesmo dia. */
+export function moverNaSemana(week: Semana, id: string, de: number | null, para: number | null): void {
+  if (de === para) return
+  const doDia = (dia: number) => ([] as string[]).concat(week[dia] || [])
+  if (de != null) {
+    const resto = doDia(de).filter(x => x !== id)
+    if (resto.length) week[de] = resto; else delete week[de]
+  }
+  if (para != null && !doDia(para).includes(id)) week[para] = [...doDia(para), id]
+}
+
+/** "Empurrar: peito e ombro" vira título e detalhe. Sem os dois-pontos, é tudo título. */
+export function partesDoNome(nome: string): [string, string] {
+  const i = nome.indexOf(': ')
+  return i > 0 && nome.slice(i + 2).trim() ? [nome.slice(0, i), nome.slice(i + 2).trim()] : [nome, '']
+}
+
 /* ---------- medidas ---------- */
 
 export interface Medida { key: string; nome: string; unidade: string }
