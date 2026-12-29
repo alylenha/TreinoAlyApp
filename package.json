@@ -1,4 +1,7 @@
 {
+  "scripts": {
+    "vercel-build": "cd frontend && npm ci && npm run build:pessoal"
+  },
   "devDependencies": {
     "js-yaml": "^4.1.0"
   }

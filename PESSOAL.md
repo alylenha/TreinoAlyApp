@@ -29,4 +29,5 @@ npm test
 ## Vercel
 
 `vercel.json` já diz como instalar, montar e publicar: basta importar este repositório na Vercel, sem mudar nada na tela.
-Cada push no branch principal publica de novo. O endereço é público, mas não carrega dado nenhum: tudo fica no aparelho.
+Ele usa `builds` de propósito: sem isso a Vercel transforma cada arquivo da pasta `api/` (o servidor do openGym) em função.
+Cada push no branch `pessoal` publica de novo. O endereço é público, mas não carrega dado nenhum: tudo fica no aparelho.
