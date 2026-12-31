@@ -12,6 +12,7 @@ import { historico } from './dados.ts'
 import { salvarBackup } from './backup.js'
 import { abrirAula } from './Aula.jsx'
 import { abrirFeito, Linha } from './comum.jsx'
+import Frequencia from './Frequencia.jsx'
 import { aulasDo } from './planoDaMeta.ts'
 
 const DIAS = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S']
@@ -86,6 +87,8 @@ export default function Hoje() {
       <button onClick={() => abrirAula('pilates')}><Icon name="stretch" />Pilates</button>
       <button onClick={() => abrirAula('natacao')}><Icon name="swim" />Natação</button>
     </div>
+
+    <Frequencia feitos={feitos} hoje={hoje} />
 
     {deHoje.length > 0 && <>
       <h2 className="pp-h">Feito hoje</h2>

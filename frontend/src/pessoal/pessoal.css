@@ -201,3 +201,18 @@ body.pp-com-mostrador #timer:is(.rest,.working){display:none}
 .pp-crono li span{display:block;font-size:var(--fs-subhead);color:var(--label-2)}
 .pp-aula{padding:7px 12px;border-radius:99px;background:#ffe1cc;font-size:var(--fs-footnote);font-weight:600}
 :root[data-personal]:not([data-theme="light"]) .pp-aula{background:#5e3211}
+
+/* Hoje: a frequência, um quadrado por dia */
+.pp-freq-n{display:flex;align-items:center;justify-content:space-between;margin:6px -8px 0;font-weight:600}
+.pp-freq-n button{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;color:inherit;font-size:20px}
+.pp-freq-n button:disabled{opacity:.25}
+.pp-freq p{margin:0;min-height:2.6em;line-height:1.3;display:flex;align-items:center;font-variant-numeric:tabular-nums}
+.pp-freq .seg+p{margin-top:8px}
+.pp-freq-g{display:grid;grid-template-columns:repeat(var(--col),1fr);margin-top:6px;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.pp-freq-g i{aspect-ratio:1;border:1px solid var(--surface);border-radius:min(22%,8px);background:var(--surface-3);background-clip:padding-box}
+.pp-freq i.on{background-color:var(--hot)}
+.pp-freq-g i.futuro{opacity:.35}
+.pp-freq-g i.sel{border-color:var(--label);background-clip:border-box}
+.pp-freq-l{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:var(--fs-caption);color:var(--label-2)}
+.pp-freq-l i{width:11px;height:11px;border-radius:3px;background:var(--surface-3)}
+.pp-freq-l i:not(:first-child){margin-inline-start:10px}

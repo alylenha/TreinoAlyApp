@@ -7,6 +7,7 @@ import { addWeighIn } from '../lib/weigh-ins.js'
 import { activitiesOf } from '../lib/activities.js'
 import { emptyMeasurement, normalizeMeasurementsState } from '../lib/measurements.js'
 import { workoutAt } from '../lib/history.ts'
+import { isoOf } from '../lib/format.ts'
 import type { Entry, ISODate, SetRow, State, Workout } from '../types/model.ts'
 
 /* ---------- séries ---------- */
@@ -222,4 +223,29 @@ export function historico(S: State): Feito[] {
     detalhe: [`${a.min} min`, a.km ? `${Math.round(a.km * 1000).toLocaleString('pt-BR')} m` : '', a.note].filter(Boolean).join(' · '),
   }))
   return [...treinos, ...aulas].sort((a, b) => (a.d < b.d ? 1 : a.d > b.d ? -1 : b.t - a.t))
+}
+
+/* ---------- frequência ---------- */
+
+export type Periodo = 'ano' | 'mes' | '90'
+/** O primeiro e o último dia do período. `atras` volta meses ou anos inteiros; os 90 dias terminam sempre hoje. */
+export function limitesDoPeriodo(periodo: Periodo, hoje: ISODate, atras = 0): { de: ISODate; ate: ISODate } {
+  const [a = 0, m = 1, d = 1] = hoje.split('-').map(Number)
+  const dia = (...x: [number, number, number]) => isoOf(new Date(...x, 12))
+  if (periodo === 'ano') return { de: dia(a - atras, 0, 1), ate: dia(a - atras, 11, 31) }
+  if (periodo === 'mes') return { de: dia(a, m - 1 - atras, 1), ate: dia(a, m - atras, 0) }
+  return { de: dia(a, m - 1, d - 89), ate: hoje }
+}
+
+export interface DiaDeFrequencia { d: ISODate; feitos: string[] }
+/** Todos os dias de `de` até `ate`, com o nome do que foi feito em cada um. */
+export function frequencia(feitos: Pick<Feito, 'd' | 'nome'>[], de: ISODate, ate: ISODate): DiaDeFrequencia[] {
+  const porDia = new Map<ISODate, string[]>()
+  for (const f of feitos) porDia.set(f.d, [...(porDia.get(f.d) || []), f.nome])
+  const dias: DiaDeFrequencia[] = []
+  for (const x = new Date(de + 'T12:00:00'); isoOf(x) <= ate; x.setDate(x.getDate() + 1)) {
+    const d = isoOf(x)
+    dias.push({ d, feitos: porDia.get(d) || [] })
+  }
+  return dias
 }

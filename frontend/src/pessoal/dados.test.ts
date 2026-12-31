@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ajustar, alternarSerie, dentes, giro, passoDe, relogio, gravarMedidas, historico, medidasDoDia, moverNaSemana, mudarSerie, partesDoNome, pontosDe, quadroDeMedidas, textoDaSerie, textoDasSeries, textoDoPlano, valorDaSerie } from './dados.ts'
+import { ajustar, alternarSerie, dentes, frequencia, giro, limitesDoPeriodo, passoDe, relogio, gravarMedidas, historico, medidasDoDia, moverNaSemana, mudarSerie, partesDoNome, pontosDe, quadroDeMedidas, textoDaSerie, textoDasSeries, textoDoPlano, valorDaSerie } from './dados.ts'
 import { makeSideSet } from '../lib/workout-model.ts'
 import { withActivity } from '../lib/activities.js'
 import type { Entry, SetRow, State } from '../types/model.ts'
@@ -115,4 +115,23 @@ describe('semana', () => {
 
 it('nome da ficha: separa o detalhe depois dos dois-pontos', () => {
   expect(['Pernas 1: quadríceps', 'Core leve', 'Treino: '].map(partesDoNome)).toEqual([['Pernas 1', 'quadríceps'], ['Core leve', ''], ['Treino: ', '']])
+})
+
+describe('frequência', () => {
+  it('90 dias terminam hoje; mês e ano vão do primeiro ao último dia, também nos anteriores', () => {
+    const l = (...x: Parameters<typeof limitesDoPeriodo>) => { const { de, ate } = limitesDoPeriodo(...x); return [de, ate, frequencia([], de, ate).length] }
+    expect(l('90', '2026-12-31')).toEqual(['2026-10-03', '2026-12-31', 90])
+    expect(l('mes', '2026-12-31')).toEqual(['2026-12-01', '2026-12-31', 31])
+    expect(l('mes', '2027-01-31', 11)).toEqual(['2026-02-01', '2026-02-28', 28])
+    expect(l('ano', '2026-12-31')).toEqual(['2026-01-01', '2026-12-31', 365])
+    expect(l('ano', '2029-03-10', 1)).toEqual(['2028-01-01', '2028-12-31', 366])
+  })
+  it('conta musculação, pilates e natação, junta o que foi no mesmo dia e ignora o que está fora', () => {
+    const S = estado({
+      workouts: [{ id: 'w', d: '2026-12-30', name: 'Pernas', entries: [] }, { id: 'v', d: '2026-11-30', name: 'Antigo', entries: [] }],
+      activities: withActivity(withActivity({}, 'a', { d: '2026-12-30', sport: 'swim', min: 30 }), 'b', { d: '2026-12-31', sport: 'yoga', min: 50, title: 'Pilates' }),
+    })
+    const feitos = frequencia(historico(S), '2026-12-01', '2026-12-31').filter(x => x.feitos.length)
+    expect(feitos.map(x => [x.d, [...x.feitos].sort()])).toEqual([['2026-12-30', ['Natação', 'Pernas']], ['2026-12-31', ['Pilates']]])
+  })
 })
