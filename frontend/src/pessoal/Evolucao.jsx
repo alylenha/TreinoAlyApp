@@ -42,13 +42,14 @@ function Registrar({ close }) {
   </>
 }
 
-function Grafico({ m }) {
+function Grafico({ m, ajustar }) {
   const S = useStore(s => s.S)
   const pontos = useMemo(() => pontosDe(S, m.key), [S, m.key])
   return <>
     <h3>{m.nome}</h3>
     <LineChart points={pontos} unit={' ' + m.unidade} h={190} ariaLabel={m.nome} />
     <div className="list">{[...pontos].reverse().slice(0, 12).map((p, i) => <div key={i} className="item"><span className="grow">{fmtDate(p.d, true)}</span><b>{num(p.y)} {m.unidade}</b></div>)}</div>
+    {ajustar && <><div style={{ height: 12 }} /><Button variant="primary" onClick={ajustar}>Ajustar medidas</Button></>}
   </>
 }
 
@@ -71,6 +72,7 @@ function MeuCorpo({ corpo }) {
       <button type="button" onClick={() => setVista(v => (v === 'front' ? 'back' : 'front'))}>{vista === 'front' ? 'Ver de costas' : 'Ver de frente'}</button>
       <button type="button" onClick={() => abrir(close => <EscolherCorpo close={close} />)}>Corpo e altura</button>
     </div>
+    <Button icon="pencil" onClick={() => nav('/evolucao/medidas')}>Ajustar cada medida</Button>
     {meta && <ListaDeMudancas itens={mudancas(corpo, meta)} />}
     {plano && semanaDoPlano(plano).acabou && <p className="small">As 4 semanas do plano acabaram. Registre as medidas de novo e veja quanto andou.</p>}
     <p className="small muted">{estimadas ? 'Onde falta medida, o boneco estima pelo peso, altura e gordura. ' : ''}As diferenças aparecem um pouco maiores do que são, para dar para ver.</p>
@@ -80,6 +82,7 @@ function MeuCorpo({ corpo }) {
 }
 
 export default function Evolucao() {
+  const nav = useNavigate()
   const S = useStore(s => s.S)
   const [todos, setTodos] = useState(false)
   const quadro = quadroDeMedidas(S)
@@ -98,7 +101,7 @@ export default function Evolucao() {
     <h2 className="pp-h">Medidas</h2>
     {quadro.length > 0 ? <div className="list">{quadro.map(m => <Linha key={m.key} titulo={m.nome}
       sub={m.muda == null ? null : m.muda === 0 ? 'Sem mudança' : `${m.muda > 0 ? '+' : '−'}${num(Math.abs(m.muda))} ${m.unidade} desde a anterior`}
-      valor={`${num(m.valor)} ${m.unidade}`} onClick={() => abrir(() => <Grafico m={m} />)} />)}</div>
+      valor={`${num(m.valor)} ${m.unidade}`} onClick={() => abrir(close => <Grafico m={m} ajustar={escolhido && (() => { close(); nav('/evolucao/medidas') })} />)} />)}</div>
       : <p className="muted">Registre peso, gordura e circunferências para acompanhar aqui.</p>}
     <div style={{ height: 12 }} />
     <Button variant="primary" icon="plus" onClick={() => abrir(close => <Registrar close={close} />)}>Registrar medidas</Button>

@@ -2,7 +2,7 @@
 // Os números de referência são as medidas que o desenho original representa: aproximações minhas, não uma norma.
 import type { ISODate, State } from '../types/model.ts'
 import { todayISO } from '../lib/format.ts'
-import { pontosDe } from './dados.ts'
+import { gravarMedidas, medidasDoDia, pontosDe } from './dados.ts'
 
 export type Tipo = 'male' | 'female'
 export type Area = 'ombros' | 'peito' | 'braco' | 'cintura' | 'quadril' | 'culote' | 'coxa' | 'panturrilha'
@@ -78,6 +78,30 @@ export function corpoDe(S: State): Corpo {
     } else cm[a.key] = r1(a.ref[tipo] * altura / ALTURA[tipo] * estimado[a.key])
   }
   return { tipo, altura, peso: peso ? Number(peso) : null, gordura, gorduraMedida: g != null, cm, medidas, lados }
+}
+
+/** Uma cópia do estado com medidas novas nesse dia, para ver o corpo antes de salvar. */
+export function comMedidas(S: State, novas: Record<string, number>, d: ISODate = todayISO()): State {
+  if (!Object.keys(novas).length) return S
+  const s = { ...S, bodyweight: structuredClone(S.bodyweight), measurements: structuredClone(S.measurements) }
+  gravarMedidas(s, d, { ...medidasDoDia(s, d), ...novas })
+  return s
+}
+
+/** O valor de um campo (peso, bodyFat, waist, upperArmLeft...) ou de uma área no corpo, medido ou estimado. */
+export function valorDe(c: Corpo, key: string): number | null {
+  if (key === 'peso') return c.peso
+  if (key === 'bodyFat' || key === 'gordura') return c.gordura
+  const a = AREAS.find(x => x.key === key || x.campos.includes(key))
+  if (!a) return null
+  const i = a.campos.indexOf(key)
+  return i >= 0 && c.lados[a.key] ? c.lados[a.key]![i]! : c.cm[a.key]
+}
+
+/** Um valor que só pode ser erro de digitação, como 350 no lugar de 35. */
+export function foraDaFaixa(key: string, v: number): boolean {
+  const [a, b] = key === 'peso' ? [30, 300] : key === 'bodyFat' ? [2, 70] : [10, 250]
+  return v < a! || v > b!
 }
 
 /** O corpo da meta: o de agora com as áreas desenhadas no lugar. */

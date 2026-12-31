@@ -3,8 +3,8 @@ import PATHS from '../lib/body-paths.js'
 import type { State } from '../types/model.ts'
 import { EXIDX } from '../lib/exercises.ts'
 import { escrever, lerContorno } from './forma.ts'
-import { AREAS, avisos, corpoDaMeta, corpoDe, limites, moldar, montarMeta, mudancas, pele, prender, type Area, type Corpo } from './corpo.ts'
-import { gravarMedidas } from './dados.ts'
+import { AREAS, avisos, comMedidas, corpoDaMeta, corpoDe, foraDaFaixa, limites, moldar, montarMeta, mudancas, pele, prender, valorDe, type Area, type Corpo } from './corpo.ts'
+import { CAMPOS, gravarMedidas, pontosDe } from './dados.ts'
 import { aulasDo, BANCO, diasIniciais, focosDa, metrosDeAgora, montarPlano, nadoEm4, planoSalvo, semanaDoPlano, usarPlano, voltarSemana } from './planoDaMeta.ts'
 
 const estado = (x: object = {}) => ({ unit: 'kg', body: 'male', heightCm: 175, workouts: [], routines: [], week: {}, bodyweight: [], measurements: [], activities: {}, ...x }) as unknown as State
@@ -147,4 +147,24 @@ describe('o plano da meta', () => {
     expect([0, 1, 2, 3, 4, 5, 6].filter(d => aulasDo(S, d).length)).toEqual([1, 2])
     expect(aulasDo(S, 1)).toEqual([{ tipo: 'pilates', nome: 'Pilates', texto: '18:30' }])
   })
+})
+
+describe('ajustar cada medida à mão', () => {
+  it('mostra o corpo novo sem mexer no que está salvo, e troca só o que foi mexido', () => {
+    const S = medido({ peso: 80, upperArmRight: 35, upperArmLeft: 34, waist: 90 }), antes = structuredClone(S)
+    const c = corpoDe(comMedidas(S, { upperArmRight: 36, peso: 81 }, '2026-12-29'))
+    expect(S).toEqual(antes)
+    expect([valorDe(c, 'upperArmRight'), valorDe(c, 'upperArmLeft'), valorDe(c, 'braco'), valorDe(c, 'waist'), valorDe(c, 'peso')]).toEqual([36, 34, 35, 90, 81])
+  })
+  it('num dia novo, a leitura anterior continua no histórico e os outros campos não são inventados', () => {
+    const s = comMedidas(medido({ waist: 90, chest: 100 }), { waist: 88 }, '2026-12-31')
+    expect(pontosDe(s, 'waist').map(p => [p.d, p.y])).toEqual([['2026-12-29', 90], ['2026-12-31', 88]])
+    expect(pontosDe(s, 'chest')).toHaveLength(1)
+    expect(pontosDe(s, 'hips')).toHaveLength(0)
+  })
+  it('todo campo tem um valor para partir, menos o peso sem registro', () => {
+    const c = corpoDe(estado())
+    for (const { key } of CAMPOS) if (key === 'peso') expect(valorDe(c, key)).toBeNull(); else { expect(valorDe(c, key), key).toBeGreaterThan(0); expect(foraDaFaixa(key, valorDe(c, key)!), key).toBe(false) }
+  })
+  it('estranha um valor com um zero a mais', () => { expect(foraDaFaixa('upperArmLeft', 350)).toBe(true); expect(foraDaFaixa('bodyFat', 0)).toBe(true) })
 })

@@ -21,6 +21,8 @@ Tudo fica atrás de `VITE_PERSONAL=1`; sem ela o build é o openGym original.
   não mudam. "Culote" é um campo novo em `lib/measurements.js`.
 - Meta (`Meta.jsx`): puxar as áreas do boneco define a meta, com limites e avisos; `planoDaMeta.ts` monta por regras fixas a
   semana de musculação, pilates e natação. Só entra na semana depois do ok, e dá para voltar à semana de antes.
+- Ajustar cada medida (`Ajustar.jsx`, em Evolução): digitar ou usar − e + em cada medida, no corpo de agora (grava no dia de hoje)
+  e na meta. Só o que foi mexido é salvo; estimativas não viram registro.
 - Abre direto no app, sem conta e sem servidor. Os dados ficam só no aparelho.
 - Horários de musculação, pilates e natação em Plano (`Horarios.jsx`), levados para a agenda Google (`google.js`, contas em
   `agenda.ts`). O app entra direto no Google pelo navegador, sem servidor, e só mexe na agenda "Treinos", que ele cria. O

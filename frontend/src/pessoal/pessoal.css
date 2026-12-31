@@ -186,6 +186,16 @@ body.pp-com-mostrador #timer:is(.rest,.working){display:none}
 .pp-tipos .pp-boneco{height:200px;margin-bottom:8px}
 .pp-tipos [aria-checked=true]{border-color:var(--hot)}
 
+/* cada medida à mão */
+.pp-medir{position:sticky;top:calc(var(--sat) + var(--conn));z-index:5;margin:0 -4px;padding:4px 4px 10px;background:var(--bg)}
+.pp-medir .pp-boneco{height:min(24vh,190px)}
+.pp-medir figcaption{margin-bottom:2px}
+.pp-medir-b{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;margin-top:8px}
+.pp-medir-b .btn{width:auto;margin:0}
+:root:has(.pp-medir){scroll-padding-top:calc(var(--sat) + var(--conn) + 310px)}
+.pp-medidas>div+div{border-top:1px solid var(--sep-op);padding-top:10px}
+.pp-medidas small b{color:var(--label)}
+
 /* o plano da meta */
 .pp-dias{display:grid;gap:6px}
 .pp-dias+.pp-dias{margin-top:14px}
